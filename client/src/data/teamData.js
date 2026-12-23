@@ -106,15 +106,6 @@ export const teamData = [
     linkedin: "https://www.linkedin.com/in/sowmiya-r-275758381"
   },
   {
-    id: "khathija-farah-s",
-    name: "Khathija Farah S",
-    role: "Event Coordinator",
-    category: "events",
-    division: "Events & Operations",
-    github: "https://github.com/farahkhathijas",
-    linkedin: "https://www.linkedin.com/in/khathija-farah-601aa7372"
-  },
-  {
     id: "kishore-k-v",
     name: "Kishore K V",
     role: "Designer",
@@ -123,6 +114,15 @@ export const teamData = [
     division: "Executive Core",
     github: "https://github.com/KiShOrE-2008",
     linkedin: "https://www.linkedin.com/in/kishore-k-v-090491349"
+  },
+  {
+    id: "khathija-farah-s",
+    name: "Khathija Farah S",
+    role: "Event Coordinator",
+    category: "events",
+    division: "Events & Operations",
+    github: "https://github.com/farahkhathijas",
+    linkedin: "https://www.linkedin.com/in/khathija-farah-601aa7372"
   },
 
   {

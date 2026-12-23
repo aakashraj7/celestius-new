@@ -162,7 +162,7 @@ export default function DynamicBackground({ mousePos = { x: 0, y: 0 } }) {
       
       {/* 1. Deep Atmospheric Nebula Gradient Orbs (Slow Organic Drifting) */}
       <div 
-        className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] max-w-[700px] max-h-[700px] rounded-full pointer-events-none opacity-40 mix-blend-screen"
+        className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] max-w-[43.75rem] max-h-[43.75rem] rounded-full pointer-events-none opacity-40 mix-blend-screen"
         style={{
           background: 'radial-gradient(circle, rgba(255, 204, 0, 0.08) 0%, rgba(255, 204, 0, 0.02) 45%, transparent 70%)',
           animation: 'nebulaDriftA 22s ease-in-out infinite',
@@ -171,7 +171,7 @@ export default function DynamicBackground({ mousePos = { x: 0, y: 0 } }) {
       />
 
       <div 
-        className="absolute top-[40%] -right-[15%] w-[60vw] h-[60vw] max-w-[750px] max-h-[750px] rounded-full pointer-events-none opacity-35 mix-blend-screen"
+        className="absolute top-[40%] -right-[15%] w-[60vw] h-[60vw] max-w-[46.875rem] max-h-[46.875rem] rounded-full pointer-events-none opacity-35 mix-blend-screen"
         style={{
           background: 'radial-gradient(circle, rgba(56, 189, 248, 0.07) 0%, rgba(56, 189, 248, 0.015) 50%, transparent 70%)',
           animation: 'nebulaDriftB 26s ease-in-out infinite',
@@ -180,7 +180,7 @@ export default function DynamicBackground({ mousePos = { x: 0, y: 0 } }) {
       />
 
       <div 
-        className="absolute -bottom-[20%] left-[20%] w-[50vw] h-[50vw] max-w-[650px] max-h-[650px] rounded-full pointer-events-none opacity-30 mix-blend-screen"
+        className="absolute -bottom-[20%] left-[20%] w-[50vw] h-[50vw] max-w-[40.625rem] max-h-[40.625rem] rounded-full pointer-events-none opacity-30 mix-blend-screen"
         style={{
           background: 'radial-gradient(circle, rgba(255, 204, 0, 0.06) 0%, rgba(234, 88, 12, 0.015) 50%, transparent 70%)',
           animation: 'nebulaDriftA 28s ease-in-out infinite reverse',

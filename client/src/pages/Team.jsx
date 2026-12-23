@@ -320,7 +320,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
                           />
                             <SantaHat className="-top-3 -left-2.5 w-6 -rotate-[25deg]" />
                           </span>
-                          <span className="font-mono text-[9px] font-black text-black tracking-[0.22em] uppercase mt-1 select-none">
+                          <span className="font-mono text-[0.5625rem] font-black text-black tracking-[0.22em] uppercase mt-1 select-none">
                             TECH COMMUNITY
                           </span>
                         </div>
@@ -371,10 +371,10 @@ export default function Team({ introCompleted = true, setActivePage }) {
                       </div>
 
                       {/* LOWER SECTION: Name & Role Designation (No truncation, complete full name) */}
-                      <div className="px-3 pt-3 pb-2 text-center space-y-1 relative z-20 min-h-[72px] flex flex-col justify-center">
+                      <div className="px-3 pt-3 pb-2 text-center space-y-1 relative z-20 min-h-[4.5rem] flex flex-col justify-center">
                         {/* Member Full Name */}
                         <h3 
-                          className="text-base sm:text-[17px] font-bold uppercase tracking-tight text-zinc-900 leading-snug flex flex-wrap items-center justify-center gap-x-1.5"
+                          className="text-base sm:text-[1.0625rem] font-bold uppercase tracking-tight text-zinc-900 leading-snug flex flex-wrap items-center justify-center gap-x-1.5"
                           title={member.name}
                         >
                           <span>{first}</span>
@@ -382,7 +382,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
                         </h3>
 
                         {/* Designation / Role */}
-                        <p className="text-xs sm:text-[13px] font-semibold tracking-wide text-zinc-600 uppercase leading-snug">
+                        <p className="text-xs sm:text-[0.8125rem] font-semibold tracking-wide text-zinc-600 uppercase leading-snug">
                           {member.role}
                         </p>
                       </div>
@@ -393,14 +393,14 @@ export default function Team({ introCompleted = true, setActivePage }) {
                         const hasLinkedin = isValidLinkedinUrl(member.linkedin);
 
                         return (
-                          <div className="px-4 pt-2 pb-3 flex items-center justify-center gap-2 relative z-20">
+                          <div className="px-2 pt-2 pb-3 flex flex-wrap items-center justify-center gap-1.5 relative z-20">
                             {/* GitHub Handle */}
                             {hasGithub ? (
                               <a
                                 href={member.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 text-zinc-800 hover:text-black font-mono text-[10px] font-bold uppercase tracking-wider transition-colors duration-150 active:scale-95 shadow-sm cursor-pointer"
+                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 text-zinc-800 hover:text-black font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors duration-150 active:scale-95 shadow-sm cursor-pointer"
                                 title={`${member.name}'s GitHub`}
                               >
                                 <Github className="w-3.5 h-3.5 text-zinc-700" />
@@ -408,7 +408,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
                               </a>
                             ) : (
                               <span
-                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-zinc-100/60 border border-zinc-200/50 text-zinc-400 font-mono text-[10px] font-bold uppercase tracking-wider opacity-45 cursor-not-allowed select-none shadow-none"
+                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-zinc-100/60 border border-zinc-200/50 text-zinc-400 font-mono text-[0.625rem] font-bold uppercase tracking-wider opacity-45 cursor-not-allowed select-none shadow-none"
                                 title={`${member.name}'s GitHub not provided`}
                               >
                                 <Github className="w-3.5 h-3.5 text-zinc-400" />
@@ -422,7 +422,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
                                 href={member.linkedin}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 hover:text-black font-mono text-[10px] font-bold uppercase tracking-wider transition-colors duration-150 active:scale-95 shadow-sm cursor-pointer"
+                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 hover:text-black font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors duration-150 active:scale-95 shadow-sm cursor-pointer"
                                 title={`${member.name}'s LinkedIn`}
                               >
                                 <Linkedin className="w-3.5 h-3.5 text-[#D97706]" />
@@ -430,7 +430,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
                               </a>
                             ) : (
                               <span
-                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-zinc-100/60 border border-zinc-200/50 text-zinc-400 font-mono text-[10px] font-bold uppercase tracking-wider opacity-45 cursor-not-allowed select-none shadow-none"
+                                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-zinc-100/60 border border-zinc-200/50 text-zinc-400 font-mono text-[0.625rem] font-bold uppercase tracking-wider opacity-45 cursor-not-allowed select-none shadow-none"
                                 title={`${member.name}'s LinkedIn not provided`}
                               >
                                 <Linkedin className="w-3.5 h-3.5 text-zinc-400" />
@@ -443,7 +443,7 @@ export default function Team({ introCompleted = true, setActivePage }) {
 
                       {/* AUTHENTIC BARCODE STRIP (Faithful to Reference Image) */}
                       <div className="pt-1 pb-2 flex flex-col items-center justify-center pointer-events-none">
-                        <div className="h-6 flex items-end justify-center gap-[2px] opacity-75 select-none">
+                        <div className="h-6 flex items-end justify-center gap-[0.125rem] opacity-75 select-none">
                           <span className="w-0.5 h-6 bg-zinc-900" />
                           <span className="w-1.5 h-6 bg-zinc-900" />
                           <span className="w-0.5 h-6 bg-zinc-900" />

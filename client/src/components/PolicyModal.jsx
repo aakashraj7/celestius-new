@@ -52,7 +52,7 @@ export default function PolicyModal({ type, onClose }) {
               <h2 className="font-ndot text-3xl sm:text-4xl text-white tracking-wider uppercase leading-none">
                 {isPrivacy ? 'Privacy Policy' : 'Refund Policy'}
               </h2>
-              <p className={`font-mono text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-1.5 ${isPrivacy ? 'text-[#FFCC00]' : 'text-red-500'}`}>
+              <p className={`font-mono text-[0.625rem] sm:text-xs font-semibold tracking-widest uppercase mt-1.5 ${isPrivacy ? 'text-[#FFCC00]' : 'text-red-500'}`}>
                 {isPrivacy ? 'CONFIDENTIAL DATA PROTOCOL' : 'REGISTRATION POLICY'}
               </p>
             </div>

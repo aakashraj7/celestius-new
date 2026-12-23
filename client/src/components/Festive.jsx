@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Snowflake, X } from 'lucide-react';
+import { Snowflake } from 'lucide-react';
 
 // Seasonal layer. To retire it after the holidays, set FESTIVE_SEASON to false.
 export const FESTIVE_SEASON = true;
@@ -24,12 +24,13 @@ export function saveFestivePreference(on) {
 
 // Pointer position shared by both snow canvases.
 function trackPointer() {
-  const pointer = { x: -999, y: -999, vx: 0, vy: 0 };
+  const pointer = { x: -999, y: -999, vx: 0, vy: 0, movedAt: -Infinity };
   const move = (e) => {
     pointer.vx = pointer.x < 0 ? 0 : e.clientX - pointer.x;
     pointer.vy = pointer.y < 0 ? 0 : e.clientY - pointer.y;
     pointer.x = e.clientX;
     pointer.y = e.clientY;
+    pointer.movedAt = performance.now();
   };
   const leave = () => {
     pointer.x = pointer.y = -999;
@@ -46,6 +47,24 @@ function trackPointer() {
 }
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Sizes a canvas to cover cssWidth x cssHeight CSS pixels, drawn at the screen's
+// pixel density so it stays sharp at 125% / 200% scaling and browser zoom.
+// Returns the density; draw with setTransform(density, ...) in CSS pixels.
+function fitCanvas(canvas, cssWidth, cssHeight) {
+  const density = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(cssWidth * density);
+  canvas.height = Math.round(cssHeight * density);
+  canvas.style.width = `${cssWidth}px`;
+  canvas.style.height = `${cssHeight}px`;
+  return density;
+}
+
+// The visible page area, without the scrollbar: what a fixed inset-0 canvas covers.
+const viewportSize = () => [document.documentElement.clientWidth, document.documentElement.clientHeight];
+
+// Snow grows with the site, which scales its root font size with the display.
+const sizeUnit = () => (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
 
 function paintDot(ctx, x, y, radius, alpha) {
   ctx.beginPath();
@@ -99,8 +118,9 @@ export function Snowfall() {
 
     const setup = () => {
       cancelAnimationFrame(frame);
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      [width, height] = viewportSize();
+      const density = fitCanvas(canvas, width, height);
+      ctx.setTransform(density, 0, 0, density, 0, 0);
       flakes = Array.from({ length: width < 768 ? 60 : 150 }, () => {
         const radius = Math.random() * 2.2 + 0.6;
         return {
@@ -142,14 +162,40 @@ const SNOW_SURFACES = [
 const STEP = 4;
 
 // Snow only on the navbar, main buttons and large cards.
-const isTooSmall = ({ el }, { width, height }) => {
+// Limits are for the site at its 16px base size and scale with it (unit).
+const isTooSmall = ({ el }, { width, height }, unit = 1) => {
   if (el.hasAttribute('data-snow')) return false;
-  if (el.matches('button, a')) return width < 120 || height < 36;
-  return width < 240 || height < 120;
+  if (el.matches('button, a')) return width < 120 * unit || height < 36 * unit;
+  return width < 240 * unit || height < 120 * unit;
 };
 const OVERSCAN = 600; // px of page canvas kept beyond each edge of the screen
 const REGROW_DELAY = 700; // ms of calm before snow starts settling again
 const REGROW_TIME = 2500; // ms to refill, whatever the frame rate
+// The nav pill keeps its snow while it slides between tabs: it sheds a little in
+// proportion to its speed, never below PILL_KEEP of a full layer, then tops up quickly.
+const PILL_KEEP = 0.45;
+const PILL_SHED = 0.006; // share of a column lost per px the pill travels in a frame
+const PILL_REGROW_DELAY = 500;
+const PILL_REGROW_TIME = 2000;
+// Only a cursor that is actually moving knocks snow off, within this band of the top edge.
+const KNOCK_SPEED = 1.5; // px per pointer event
+const KNOCK_FRESH = 80; // ms: older pointer movement counts as resting
+
+// Natural, uneven snow depth for a column, from a fixed seed.
+const snowDepth = (i, seed, unit) =>
+  (4 + Math.sin(i * 0.5 + seed) * 1.6 + Math.sin(i * 0.17 + seed * 2) * 1.4) * unit;
+
+// Stretches a per-column array to a new column count, keeping its shape.
+const resample = (values, count) => {
+  if (values.length === count) return values;
+  if (values.length === 1 || count === 1) return Array.from({ length: count }, () => values[0]);
+  return Array.from({ length: count }, (_, j) => {
+    const at = (j * (values.length - 1)) / (count - 1);
+    const lo = Math.floor(at);
+    const hi = Math.min(lo + 1, values.length - 1);
+    return values[lo] + (values[hi] - values[lo]) * (at - lo);
+  });
+};
 
 const isPainted = (style) =>
   style.backgroundImage !== 'none' ||
@@ -160,6 +206,19 @@ const isPainted = (style) =>
 const edgeDrop = (x, width, radius) => {
   const inset = Math.min(x, width - x);
   return inset >= radius ? 0 : radius - Math.sqrt(radius * radius - (radius - inset) ** 2);
+};
+
+// Snow is drawn along an element's straight top edge, so it can't sit on anything
+// tilted (rotated itself or inside something rotated): it would float above the slant.
+const isTilted = (el) => {
+  for (let node = el; node && node !== document.body; node = node.parentElement) {
+    const { transform } = getComputedStyle(node);
+    if (transform === 'none') continue;
+    const m = new DOMMatrixReadOnly(transform);
+    const turn = [m.m12, m.m21, m.m13, m.m23, m.m31, m.m32];
+    if (turn.some((v) => Math.abs(v) > 0.01)) return true;
+  }
+  return false;
 };
 
 // Navbar, dock and dialogs stay put while the page scrolls.
@@ -199,10 +258,16 @@ export function SettledSnow() {
     let last = performance.now();
     let width = 0;
     let height = 0;
+    let density = 1;
+    let unit = 1;
+    let flowWidth = 0;
+    let flowHeight = 0;
+    let flowDensity = 0;
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      [width, height] = viewportSize();
+      density = fitCanvas(canvas, width, height);
+      unit = sizeUnit();
     };
 
     const scan = () => {
@@ -213,6 +278,8 @@ export function SettledSnow() {
         let info = known.get(el);
         if (!info) {
           if (!el.hasAttribute('data-snow') && el.matches(':hover')) continue;
+          // Not remembered: an entrance animation may be turning it only for now.
+          if (isTilted(el)) continue;
           const style = getComputedStyle(el);
           info = {
             snowy: el.hasAttribute('data-snow') || isPainted(style),
@@ -244,10 +311,11 @@ export function SettledSnow() {
     const placeFlow = () => {
       const pageHeight = page.offsetHeight;
       const canvasHeight = Math.min(height + 2 * OVERSCAN, pageHeight);
-      const resized = flow.width !== page.clientWidth || flow.height !== canvasHeight;
+      const resized = flowWidth !== page.clientWidth || flowHeight !== canvasHeight || flowDensity !== density;
       if (resized) {
-        flow.width = page.clientWidth;
-        flow.height = canvasHeight;
+        flowWidth = page.clientWidth;
+        flowHeight = canvasHeight;
+        flowDensity = fitCanvas(flow, flowWidth, flowHeight);
       }
       const above = window.scrollY - flowTop;
       const below = flowTop + canvasHeight - (window.scrollY + height);
@@ -270,55 +338,75 @@ export function SettledSnow() {
       }
       if (checkCover) checkedAt = now;
 
+      // A scrollbar appearing or going away changes the visible width without a resize event.
+      const html = document.documentElement;
+      if (html.clientWidth !== width || html.clientHeight !== height) resize();
+
       placeFlow();
       const origin = flow.getBoundingClientRect();
+      ctx.setTransform(density, 0, 0, density, 0, 0);
       ctx.clearRect(0, 0, width, height);
       flowCtx.setTransform(1, 0, 0, 1, 0, 0);
       flowCtx.clearRect(0, 0, flow.width, flow.height);
-      // Draw in viewport coordinates on both canvases.
-      flowCtx.setTransform(1, 0, 0, 1, -origin.left, -origin.top);
+      // Draw in viewport coordinates (CSS pixels) on both canvases.
+      flowCtx.setTransform(flowDensity, 0, 0, flowDensity, -origin.left * flowDensity, -origin.top * flowDensity);
 
       for (const target of targets) {
         const rect = target.el.getBoundingClientRect();
         const first = target.pinned ? 0 : origin.top;
         const lastRow = target.pinned ? height : origin.bottom;
-        if (isTooSmall(target, rect) || rect.top < first || rect.top > lastRow) continue;
+        if (isTooSmall(target, rect, unit) || rect.top < first || rect.top > lastRow) continue;
         if (checkCover) target.shown = isShown(target, rect);
         if (!target.shown) continue;
         const paint = target.pinned ? ctx : flowCtx;
 
         const columns = Math.floor(rect.width / STEP) + 1;
-        let pile = piles.get(target.el);
-        // When the nav pill slides, its snow drops off and settles again on arrival.
         const isPill = target.el.dataset.snow === 'pill';
-        const x0 = target.el.offsetLeft;
-        const w0 = target.el.offsetWidth;
-        const moved = isPill && pile && (pile.x0 !== x0 || pile.w0 !== w0);
-        if (moved && !still) {
+        let pile = piles.get(target.el);
+        if (!pile) {
+          const seed = Math.random() * 10;
+          const full = Array.from({ length: columns }, (_, i) => snowDepth(i, seed, unit));
+          pile = { seed, unit, full, depth: [...full], touched: 0, left: rect.left, width: rect.width };
+          piles.set(target.el, pile);
+        }
+        // The site rescaled: redraw the same snow at the new size.
+        if (pile.unit !== unit) {
+          const ratio = unit / pile.unit;
+          pile.full = pile.full.map((d) => d * ratio);
+          pile.depth = pile.depth.map((d) => d * ratio);
+          pile.unit = unit;
+        }
+        // Width changed (the pill stretching between tabs): stretch the snow with it.
+        if (pile.full.length !== columns) {
+          pile.full = resample(pile.full, columns);
+          pile.depth = resample(pile.depth, columns);
+        }
+        // The pill slides with its snow on, shedding some on the way.
+        const travel = isPill ? Math.max(Math.abs(rect.left - pile.left), Math.abs(rect.right - (pile.left + pile.width))) : 0;
+        if (travel > 0.05) {
+          const shed = Math.min(0.08, travel * PILL_SHED);
           pile.depth.forEach((depth, i) => {
-            if (depth > 1 && crumbs.length < 200) {
-              crumbs.push({ x: pile.left + i * STEP, y: rect.top, vx: Math.random() - 0.5, vy: Math.random(), life: 1 });
+            const keep = pile.full[i] * PILL_KEEP;
+            if (depth <= keep) return;
+            const lost = Math.min(depth - keep, depth * shed);
+            pile.depth[i] = depth - lost;
+            if (!still && crumbs.length < 200 && Math.random() < lost * 0.6) {
+              crumbs.push({ x: rect.left + i * STEP, y: rect.top, vx: Math.random() - 0.5, vy: Math.random(), life: 1 });
             }
           });
-        }
-        if (!pile || pile.depth.length !== columns) {
-          const seed = Math.random() * 10;
-          const full = Array.from(
-            { length: columns },
-            (_, i) => 4 + Math.sin(i * 0.5 + seed) * 1.6 + Math.sin(i * 0.17 + seed * 2) * 1.4
-          );
-          pile = { full, depth: moved ? full.map(() => 0) : [...full], touched: moved ? now : 0 };
-          piles.set(target.el, pile);
-        } else if (moved) {
-          pile.depth.fill(0);
           pile.touched = now;
         }
-        Object.assign(pile, { x0, w0, left: rect.left });
-        const regrowing = now - pile.touched > REGROW_DELAY;
+        pile.left = rect.left;
+        pile.width = rect.width;
+        const regrowDelay = isPill ? PILL_REGROW_DELAY : REGROW_DELAY;
+        const regrowTime = isPill ? PILL_REGROW_TIME : REGROW_TIME;
+        const regrowing = now - pile.touched > regrowDelay;
 
         const radius = Math.min(target.radius, rect.height / 2, rect.width / 2);
-        const reach = Math.min(radius * 0.7, 18);
-        const nearRow = Math.abs(pointer.y - rect.top) < 16;
+        const reach = Math.min(radius * 0.7, 18 * unit);
+        const pointerMoving =
+          now - pointer.movedAt < KNOCK_FRESH && Math.hypot(pointer.vx, pointer.vy) >= KNOCK_SPEED;
+        const nearRow = pointerMoving && Math.abs(pointer.y - rect.top) < (isPill ? 8 : 16) * unit;
         const top = [];
         const bottom = [];
 
@@ -326,20 +414,20 @@ export function SettledSnow() {
           const offset = Math.min(i * STEP, rect.width);
           const x = rect.left + offset;
           const y = rect.top + edgeDrop(offset, rect.width, radius);
-          if (nearRow && Math.abs(pointer.x - x) < 18 && pile.depth[i] > 1) {
+          if (nearRow && Math.abs(pointer.x - x) < 18 && pile.depth[i] > unit) {
             if (!still && crumbs.length < 200 && Math.random() < 0.35) {
               crumbs.push({ x, y, vx: pointer.vx * 0.08 + Math.random() - 0.5, vy: -Math.random() * 1.5, life: 1 });
             }
             pile.depth[i] *= 0.6;
             pile.touched = now;
           } else if (regrowing) {
-            pile.depth[i] = Math.min(pile.full[i], pile.depth[i] + (pile.full[i] * elapsed) / REGROW_TIME);
+            pile.depth[i] = Math.min(pile.full[i], pile.depth[i] + (pile.full[i] * elapsed) / regrowTime);
           }
           // Thin out towards the ends so rounded corners stay rounded.
-          const taper = Math.min(1, Math.min(offset, rect.width - offset) / (reach + 6));
+          const taper = Math.min(1, Math.min(offset, rect.width - offset) / (reach + 6 * unit));
           const depth = pile.depth[i] * taper;
           top.push([x, y - depth]);
-          bottom.push([x, y + Math.min(2.5, depth)]);
+          bottom.push([x, y + Math.min(2.5 * unit, depth)]);
         }
 
         paint.beginPath();
@@ -356,7 +444,7 @@ export function SettledSnow() {
         c.x += c.vx;
         c.y += c.vy;
         c.life -= 0.02;
-        paintDot(ctx, c.x, c.y, 1.8, c.life);
+        paintDot(ctx, c.x, c.y, 1.8 * unit, c.life);
       }
       frame = requestAnimationFrame(draw);
     };
@@ -532,16 +620,22 @@ export function SnowScene() {
 }
 
 export function FestiveToggle({ on, onToggle }) {
-  const Icon = on ? X : Snowflake;
   return (
     <button
       type="button"
       data-no-snow
       onClick={onToggle}
-      className="fixed right-4 bottom-24 md:bottom-5 z-[52] inline-flex items-center justify-center gap-2 h-11 w-11 md:w-auto md:px-3.5 rounded-full bg-[#08080c]/90 backdrop-blur-xl border border-white/20 text-zinc-200 hover:text-white hover:border-white/50 font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer shadow-lg active:scale-95 transition-all"
+      aria-pressed={on}
+      aria-label="Snow effects"
+      title={on ? 'Remove snow' : 'Let it snow'}
+      className="fixed right-4 bottom-24 md:bottom-5 z-[52] inline-flex items-center justify-center gap-2 h-11 w-11 md:w-auto md:px-3.5 rounded-full bg-[#08080c]/90 backdrop-blur-xl border border-white/20 text-zinc-200 hover:text-white hover:border-white/50 font-mono text-[0.6875rem] font-bold uppercase tracking-wider cursor-pointer shadow-lg active:scale-95 transition-all focus-visible:outline-none focus-visible:border-[#FFCC00] focus-visible:ring-2 focus-visible:ring-[#FFCC00] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
     >
-      <Icon className="w-3.5 h-3.5" />
-      <span className="sr-only md:not-sr-only">{on ? 'Remove snow' : 'Let it snow'}</span>
+      {/* A snowflake in both states: crossed out while snow is on, since clicking removes it. */}
+      <span aria-hidden="true" className="relative inline-flex w-3.5 h-3.5 shrink-0">
+        <Snowflake className="w-3.5 h-3.5" />
+        {on && <span className="absolute left-1/2 top-1/2 w-[1.15rem] h-[0.125rem] -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-full bg-current ring-2 ring-[#08080c]" />}
+      </span>
+      <span aria-hidden="true" className="hidden md:inline">{on ? 'Remove snow' : 'Let it snow'}</span>
     </button>
   );
 }

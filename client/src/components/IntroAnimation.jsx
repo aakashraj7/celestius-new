@@ -59,7 +59,7 @@ export default function IntroAnimation({ onComplete }) {
       {/* Skip Button */}
       <button
         onClick={handleSkip}
-        className="absolute top-6 right-6 font-mono text-[10px] text-zinc-500 hover:text-white px-3 py-1 rounded-full border border-white/10 hover:border-white/30 transition-colors"
+        className="absolute top-6 right-6 font-mono text-[0.625rem] text-zinc-500 hover:text-white px-3 py-1 rounded-full border border-white/10 hover:border-white/30 transition-colors"
       >
         [SKIP ↵]
       </button>
@@ -90,7 +90,7 @@ export default function IntroAnimation({ onComplete }) {
 
         {/* Clean Pixel Progress Bar */}
         <div className="w-52 sm:w-64 space-y-2.5 pt-2">
-          <div className="flex justify-between font-mono text-[10px]">
+          <div className="flex justify-between font-mono text-[0.625rem]">
             <span className="text-zinc-500">
               {progress === 100 ? 'ENVIRONMENT_INITIALIZED' : 'LOADING_ENVIRONMENT'}
             </span>
@@ -111,7 +111,7 @@ export default function IntroAnimation({ onComplete }) {
       </div>
 
       {/* Bottom Status */}
-      <div className="absolute bottom-6 font-mono text-[9px] text-zinc-600 tracking-widest uppercase">
+      <div className="absolute bottom-6 font-mono text-[0.5625rem] text-zinc-600 tracking-widest uppercase">
         CIT // TECHNICAL_SOCIETY_PORTAL
       </div>
     </div>

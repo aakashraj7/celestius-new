@@ -512,7 +512,7 @@ export default function Contact({ introCompleted = true }) {
               
               {/* Direct Email with Quick Copy */}
               <div className="p-3 rounded-2xl bg-black/60 border border-white/10 space-y-1">
-                <span className="text-[10px] text-zinc-500 uppercase tracking-widest block font-bold">
+                <span className="text-[0.625rem] text-zinc-500 uppercase tracking-widest block font-bold">
                   DIRECT DESK
                 </span>
                 <button
@@ -534,14 +534,14 @@ export default function Contact({ introCompleted = true }) {
               <div className="p-3 rounded-2xl bg-black/60 border border-white/10 flex items-center gap-2 text-xs">
                 <Clock className="w-3.5 h-3.5 text-[#FFCC00] shrink-0" />
                 <div className="space-y-0.5">
-                  <span className="text-[10px] text-zinc-500 uppercase tracking-widest block font-bold">EST. RESPONSE</span>
-                  <span className="text-zinc-200 text-[11px] block">&lt; 24 Working Hours</span>
+                  <span className="text-[0.625rem] text-zinc-500 uppercase tracking-widest block font-bold">EST. RESPONSE</span>
+                  <span className="text-zinc-200 text-[0.6875rem] block">&lt; 24 Working Hours</span>
                 </div>
               </div>
 
               {/* Social Channels */}
               <div className="pt-2 text-center">
-                <span className="text-[10px] text-zinc-400 uppercase tracking-widest block font-bold mb-2.5 text-center">
+                <span className="text-[0.625rem] text-zinc-400 uppercase tracking-widest block font-bold mb-2.5 text-center">
                   SOCIAL HUBS
                 </span>
                 <div className="flex items-center justify-center gap-3">
@@ -686,7 +686,7 @@ export default function Contact({ introCompleted = true }) {
               </div>
 
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] uppercase tracking-wider mb-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[0.625rem] uppercase tracking-wider mb-1">
                   <Send className="w-3 h-3" />
                   <span>DISPATCH DELIVERED</span>
                 </div>
@@ -765,7 +765,7 @@ export default function Contact({ introCompleted = true }) {
                   >
                     PACKET PARAMETERS
                   </h3>
-                  <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
+                  <span className="font-mono text-[0.625rem] text-zinc-500 uppercase tracking-widest">
                     // SENDER_DATA
                   </span>
                 </div>
@@ -774,7 +774,7 @@ export default function Contact({ introCompleted = true }) {
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <label className="font-mono text-[10px] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                      <label className="font-mono text-[0.625rem] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                         <span className="text-[#FFCC00]">&gt;</span>
                         <span>Full Name *</span>
                       </label>
@@ -789,7 +789,7 @@ export default function Contact({ introCompleted = true }) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-mono text-[10px] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                      <label className="font-mono text-[0.625rem] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                         <span className="text-[#FFCC00]">&gt;</span>
                         <span>Email Address *</span>
                       </label>
@@ -806,7 +806,7 @@ export default function Contact({ introCompleted = true }) {
 
                   {/* Subject Line */}
                   <div className="space-y-1.5">
-                    <label className="font-mono text-[10px] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                    <label className="font-mono text-[0.625rem] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                       <span className="text-[#FFCC00]">&gt;</span>
                       <span>Subject *</span>
                     </label>
@@ -823,11 +823,11 @@ export default function Contact({ introCompleted = true }) {
                   {/* Message Body */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="font-mono text-[10px] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                      <label className="font-mono text-[0.625rem] text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                         <span className="text-[#FFCC00]">&gt;</span>
                         <span>Message Content *</span>
                       </label>
-                      <span className="font-mono text-[10px] text-zinc-600">
+                      <span className="font-mono text-[0.625rem] text-zinc-600">
                         {formData.message.length} chars
                       </span>
                     </div>

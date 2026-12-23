@@ -102,7 +102,7 @@ function CelestialSphereShowpiece() {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full h-[380px] sm:h-[450px] lg:h-[500px] flex items-center justify-center lg:justify-end select-none overflow-visible cursor-pointer"
+      className="relative w-full h-[23.75rem] sm:h-[28.125rem] lg:h-[31.25rem] flex items-center justify-center lg:justify-end select-none overflow-visible cursor-pointer"
     >
       <style>{`
         @keyframes celestialFloat {
@@ -124,7 +124,7 @@ function CelestialSphereShowpiece() {
       `}</style>
 
       <div 
-        className="relative w-full max-w-[520px] h-full flex items-center justify-center lg:justify-end transition-transform duration-300 ease-out will-change-transform"
+        className="relative w-full max-w-[32.5rem] h-full flex items-center justify-center lg:justify-end transition-transform duration-300 ease-out will-change-transform"
         style={{
           transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale(${isHovered ? 1.02 : 1})`,
         }}
@@ -137,7 +137,7 @@ function CelestialSphereShowpiece() {
 
         <svg 
           viewBox="0 0 600 600" 
-          className="w-full h-full max-w-[530px] overflow-visible"
+          className="w-full h-full max-w-[33.125rem] overflow-visible"
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -724,21 +724,21 @@ export default function Events({ introCompleted = true, setActivePage }) {
           style={getAnimStyle('eventsStackPop', 0.1, '0.3s')}
           title="Click to launch 3D Memory Vault"
         >
-          {/* Back Card Left */}
-          <div className="absolute w-44 sm:w-52 h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/20 shadow-2xl -rotate-6 -translate-x-6 sm:-translate-x-8 -translate-y-1 opacity-70 group-hover/fan:-translate-x-24 sm:group-hover/fan:-translate-x-32 group-hover/fan:-rotate-16 group-hover/fan:-translate-y-3 group-hover/fan:opacity-100 transition-all duration-500 ease-out">
+          {/* Back Card Left (tilted: no snow, it can't follow the slant) */}
+          <div data-no-snow className="absolute w-44 sm:w-52 h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/20 shadow-2xl -rotate-6 -translate-x-6 sm:-translate-x-8 -translate-y-1 opacity-70 group-hover/fan:-translate-x-24 sm:group-hover/fan:-translate-x-32 group-hover/fan:-rotate-16 group-hover/fan:-translate-y-3 group-hover/fan:opacity-100 transition-all duration-500 ease-out">
             <img src={galleryPhotos[9]?.src} alt={galleryPhotos[9]?.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </div>
 
-          {/* Back Card Right */}
-          <div className="absolute w-44 sm:w-52 h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/20 shadow-2xl rotate-6 translate-x-6 sm:translate-x-8 -translate-y-1 opacity-70 group-hover/fan:translate-x-24 sm:group-hover/fan:translate-x-32 group-hover/fan:rotate-16 group-hover/fan:-translate-y-3 group-hover/fan:opacity-100 transition-all duration-500 ease-out">
+          {/* Back Card Right (tilted: no snow, it can't follow the slant) */}
+          <div data-no-snow className="absolute w-44 sm:w-52 h-56 sm:h-64 rounded-2xl overflow-hidden border border-white/20 shadow-2xl rotate-6 translate-x-6 sm:translate-x-8 -translate-y-1 opacity-70 group-hover/fan:translate-x-24 sm:group-hover/fan:translate-x-32 group-hover/fan:rotate-16 group-hover/fan:-translate-y-3 group-hover/fan:opacity-100 transition-all duration-500 ease-out">
             <img src={galleryPhotos[2]?.src} alt={galleryPhotos[2]?.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </div>
 
-          {/* Front Center Card */}
-          <div className="relative w-48 sm:w-56 h-60 sm:h-72 rounded-2xl overflow-hidden border border-white/25 group-hover/fan:border-white/40 shadow-[0_25px_60px_rgba(0,0,0,0.9)] rotate-0 group-hover/fan:scale-105 group-hover/fan:shadow-[0_35px_80px_rgba(0,0,0,0.95)] transition-all duration-500 ease-out z-10">
+          {/* Front Center Card (the only card in the fan that collects snow) */}
+          <div data-snow className="relative w-48 sm:w-56 h-60 sm:h-72 rounded-2xl overflow-hidden border border-white/25 group-hover/fan:border-white/40 shadow-[0_25px_60px_rgba(0,0,0,0.9)] rotate-0 group-hover/fan:scale-105 group-hover/fan:shadow-[0_35px_80px_rgba(0,0,0,0.95)] transition-all duration-500 ease-out z-10">
             <img src={galleryPhotos[1]?.src} alt={galleryPhotos[1]?.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
-              <span className="font-mono text-[10px] text-[#FFCC00] font-bold">[CLICK TO ENTER 3D]</span>
+              <span className="font-mono text-[0.625rem] text-[#FFCC00] font-bold">[CLICK TO ENTER 3D]</span>
             </div>
           </div>
         </div>
@@ -803,10 +803,10 @@ export default function Events({ introCompleted = true, setActivePage }) {
         <div className="relative rounded-3xl border border-[#F26B3A]/30 bg-gradient-to-b from-[#120e10]/95 via-[#09080b]/98 to-black/95 backdrop-blur-2xl shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_50px_rgba(242,107,58,0.12)] overflow-hidden group/loc">
           
           {/* Cyber Corner Reticles */}
-          <div className="absolute top-4 left-4 font-mono text-[10px] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
-          <div className="absolute top-4 right-4 font-mono text-[10px] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
-          <div className="absolute bottom-4 left-4 font-mono text-[10px] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
-          <div className="absolute bottom-4 right-4 font-mono text-[10px] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
+          <div className="absolute top-4 left-4 font-mono text-[0.625rem] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
+          <div className="absolute top-4 right-4 font-mono text-[0.625rem] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
+          <div className="absolute bottom-4 left-4 font-mono text-[0.625rem] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
+          <div className="absolute bottom-4 right-4 font-mono text-[0.625rem] text-[#F26B3A]/40 select-none pointer-events-none">+ + +</div>
 
           {/* Ambient Lighting Conduits */}
           <div className="absolute -top-32 -left-32 w-80 h-80 bg-[#F26B3A]/20 rounded-full blur-[100px] pointer-events-none" />
@@ -814,13 +814,13 @@ export default function Events({ introCompleted = true, setActivePage }) {
           <div className="absolute inset-0 nothing-dot-grid opacity-10 pointer-events-none" />
 
           {/* Top Horizon Neon Line */}
-          <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#F26B3A] to-[#FAA012] opacity-80" />
+          <div className="h-[0.125rem] w-full bg-gradient-to-r from-transparent via-[#F26B3A] to-[#FAA012] opacity-80" />
 
           {/* Console Header Bar */}
           <div className="relative z-10 p-6 sm:p-10 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl text-left">
               <div className="flex flex-wrap items-center gap-3">
-                <div className="px-3 py-1 rounded-full bg-[#F26B3A]/15 border border-[#F26B3A]/30 font-mono text-[10px] text-[#F26B3A] font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                <div className="px-3 py-1 rounded-full bg-[#F26B3A]/15 border border-[#F26B3A]/30 font-mono text-[0.625rem] text-[#F26B3A] font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
                   <Check className="w-3 h-3 stroke-[2.5]" />
                   <span>CONCLUDED</span>
                 </div>
@@ -829,7 +829,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   CELESTIUS DUO CODING CRUCIBLE
                 </span>
                 <span className="text-zinc-600 hidden sm:inline">//</span>
-                <span className="font-mono text-[10px] text-zinc-500 hidden sm:inline">
+                <span className="font-mono text-[0.625rem] text-zinc-500 hidden sm:inline">
                   SYS_ID: LOC-2026-DUO
                 </span>
               </div>
@@ -841,7 +841,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   <img 
                     src="/loc-logo.png" 
                     alt="LARPER OR CODER event logo" 
-                    className="h-14 sm:h-20 lg:h-24 w-auto object-contain max-w-[280px] sm:max-w-[380px] lg:max-w-[420px] transition-transform duration-300 group-hover/loc:scale-[1.02]"
+                    className="h-14 sm:h-20 lg:h-24 w-auto object-contain max-w-[17.5rem] sm:max-w-[23.75rem] lg:max-w-[26.25rem] transition-transform duration-300 group-hover/loc:scale-[1.02]"
                   />
                 </picture>
               </div>
@@ -850,7 +850,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                 No amount of resume glazing can save you here. Just you, your homie, and the algorithmic problems that are about to humble you. Two intense tracks: a competitive coding masterclass followed by the DEADLOCK showdown.
               </p>
 
-              <div className="flex items-center gap-2 font-mono text-[11px] text-[#F7EDD8] font-bold">
+              <div className="flex items-center gap-2 font-mono text-[0.6875rem] text-[#F7EDD8] font-bold">
                 <span className="text-[#F26B3A]">&gt;</span>
                 <span>no larping. just lock in.</span>
               </div>
@@ -864,7 +864,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
               className="group/portal relative inline-flex items-center gap-4 p-4 pr-6 rounded-2xl bg-black/60 hover:bg-[#F26B3A]/10 border border-[#F26B3A]/30 hover:border-[#F26B3A] backdrop-blur-xl transition-all duration-300 shadow-xl hover:shadow-[0_0_35px_rgba(242,107,58,0.25)] hover:scale-[1.02] active:scale-95 cursor-pointer shrink-0 overflow-hidden"
             >
               {/* Animated top edge line */}
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#F26B3A] to-transparent opacity-0 group-hover/portal:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-[#F26B3A] to-transparent opacity-0 group-hover/portal:opacity-100 transition-opacity duration-500" />
 
               <div className="w-12 h-12 rounded-xl bg-[#F26B3A] text-black flex items-center justify-center font-mono font-bold shadow-[0_4px_20px_rgba(242,107,58,0.4)] group-hover/portal:rotate-45 transition-transform duration-300">
                 <ArrowUpRight className="w-6 h-6 stroke-[2.5]" />
@@ -872,14 +872,14 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
               <div className="text-left font-mono">
                 <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-zinc-400 font-bold tracking-widest uppercase">
+                    <span className="text-[0.625rem] text-zinc-400 font-bold tracking-widest uppercase">
                       ARCHIVE PORTAL
                     </span>
                   </div>
                 <div className="text-sm sm:text-base font-bold text-white group-hover/portal:text-[#F26B3A] transition-colors uppercase tracking-wider">
                   VISIT LOC SITE
                 </div>
-                <div className="text-[10px] text-zinc-400">
+                <div className="text-[0.625rem] text-zinc-400">
                   loc.celestius.in ↗
                 </div>
               </div>
@@ -901,9 +901,9 @@ export default function Events({ introCompleted = true, setActivePage }) {
               </span>
 
               {/* Sector Header */}
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="font-mono text-[10px] tracking-widest text-[#F26B3A] font-bold uppercase">
+                  <div className="font-mono text-[0.625rem] tracking-widest text-[#F26B3A] font-bold uppercase">
                     SECTOR_01 // WORKSHOP
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-wide">
@@ -911,7 +911,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   </h3>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-full bg-[#FAA012]/15 border border-[#FAA012]/30 font-mono text-[10px] text-[#FAA012] font-bold tracking-wider uppercase shrink-0">
+                <div className="px-3 py-1.5 rounded-full bg-[#FAA012]/15 border border-[#FAA012]/30 font-mono text-[0.625rem] text-[#FAA012] font-bold tracking-wider uppercase shrink-0">
                   10:15 - 11:15 AM
                 </div>
               </div>
@@ -923,15 +923,15 @@ export default function Events({ introCompleted = true, setActivePage }) {
               {/* Workshop Highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 group-hover/sec1:border-[#F26B3A]/30 transition-colors space-y-1">
-                  <div className="font-mono text-[10px] text-[#FAA012] font-bold uppercase">TOPIC 01</div>
+                  <div className="font-mono text-[0.625rem] text-[#FAA012] font-bold uppercase">TOPIC 01</div>
                   <div className="font-mono text-xs font-bold text-white">Problem Solving Tactics</div>
-                  <div className="text-[11px] text-zinc-400 font-sans">Pattern recognition &amp; optimal DSA strategies.</div>
+                  <div className="text-[0.6875rem] text-zinc-400 font-sans">Pattern recognition &amp; optimal DSA strategies.</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 group-hover/sec1:border-[#F26B3A]/30 transition-colors space-y-1">
-                  <div className="font-mono text-[10px] text-[#FAA012] font-bold uppercase">TOPIC 02</div>
+                  <div className="font-mono text-[0.625rem] text-[#FAA012] font-bold uppercase">TOPIC 02</div>
                   <div className="font-mono text-xs font-bold text-white">Speed Debugging</div>
-                  <div className="text-[11px] text-zinc-400 font-sans">Edge case testing and TLE prevention in contest setups.</div>
+                  <div className="text-[0.6875rem] text-zinc-400 font-sans">Edge case testing and TLE prevention in contest setups.</div>
                 </div>
               </div>
             </div>
@@ -948,9 +948,9 @@ export default function Events({ introCompleted = true, setActivePage }) {
               </span>
 
               {/* Sector Header */}
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="font-mono text-[10px] tracking-widest text-[#FAA012] font-bold uppercase">
+                  <div className="font-mono text-[0.625rem] tracking-widest text-[#FAA012] font-bold uppercase">
                     SECTOR_02 // COMPETITION
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white font-sans tracking-wide">
@@ -958,7 +958,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   </h3>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-full bg-[#F26B3A]/15 border border-[#F26B3A]/30 font-mono text-[10px] text-[#F26B3A] font-bold tracking-wider uppercase shrink-0">
+                <div className="px-3 py-1.5 rounded-full bg-[#F26B3A]/15 border border-[#F26B3A]/30 font-mono text-[0.625rem] text-[#F26B3A] font-bold tracking-wider uppercase shrink-0">
                   12:00 - 2:30 PM
                 </div>
               </div>
@@ -970,15 +970,15 @@ export default function Events({ introCompleted = true, setActivePage }) {
               {/* Competition Highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 group-hover/sec2:border-[#FAA012]/30 transition-colors space-y-1">
-                  <div className="font-mono text-[10px] text-[#F26B3A] font-bold uppercase">ROUND 01</div>
+                  <div className="font-mono text-[0.625rem] text-[#F26B3A] font-bold uppercase">ROUND 01</div>
                   <div className="font-mono text-xs font-bold text-white">Tug of Aura</div>
-                  <div className="text-[11px] text-zinc-400 font-sans">Digital tug-of-war where solved challenges pull kinetic force.</div>
+                  <div className="text-[0.6875rem] text-zinc-400 font-sans">Digital tug-of-war where solved challenges pull kinetic force.</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 group-hover/sec2:border-[#FAA012]/30 transition-colors space-y-1">
-                  <div className="font-mono text-[10px] text-[#F26B3A] font-bold uppercase">ROUND 02</div>
+                  <div className="font-mono text-[0.625rem] text-[#F26B3A] font-bold uppercase">ROUND 02</div>
                   <div className="font-mono text-xs font-bold text-white">Who's the GOAT?</div>
-                  <div className="text-[11px] text-zinc-400 font-sans">Zero problem statement: reverse-engineer code from raw I/O.</div>
+                  <div className="text-[0.6875rem] text-zinc-400 font-sans">Zero problem statement: reverse-engineer code from raw I/O.</div>
                 </div>
               </div>
             </div>
@@ -1034,10 +1034,10 @@ export default function Events({ introCompleted = true, setActivePage }) {
         <div className="relative rounded-3xl border border-white/15 bg-gradient-to-b from-[#0e1017]/95 via-[#07080d]/98 to-black/95 backdrop-blur-2xl shadow-[0_20px_70px_rgba(0,0,0,0.85)] overflow-hidden">
           
           {/* Cyber Corner Crosshairs & Tech Reticles */}
-          <div className="absolute top-4 left-4 font-mono text-[10px] text-zinc-600 select-none pointer-events-none">+ + +</div>
-          <div className="absolute top-4 right-4 font-mono text-[10px] text-zinc-600 select-none pointer-events-none">+ + +</div>
-          <div className="absolute bottom-4 left-4 font-mono text-[10px] text-zinc-600 select-none pointer-events-none">+ + +</div>
-          <div className="absolute bottom-4 right-4 font-mono text-[10px] text-zinc-600 select-none pointer-events-none">+ + +</div>
+          <div className="absolute top-4 left-4 font-mono text-[0.625rem] text-zinc-600 select-none pointer-events-none">+ + +</div>
+          <div className="absolute top-4 right-4 font-mono text-[0.625rem] text-zinc-600 select-none pointer-events-none">+ + +</div>
+          <div className="absolute bottom-4 left-4 font-mono text-[0.625rem] text-zinc-600 select-none pointer-events-none">+ + +</div>
+          <div className="absolute bottom-4 right-4 font-mono text-[0.625rem] text-zinc-600 select-none pointer-events-none">+ + +</div>
 
           {/* Ambient Lighting Conduits */}
           <div className="absolute -top-32 -left-32 w-80 h-80 bg-purple-600/15 rounded-full blur-[100px] pointer-events-none" />
@@ -1053,7 +1053,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   CELESTIUS FLAGSHIP TECHNICAL SYMPOSIUM
                 </span>
                 <span className="text-zinc-600 hidden sm:inline">//</span>
-                <span className="font-mono text-[10px] text-zinc-500 hidden sm:inline">
+                <span className="font-mono text-[0.625rem] text-zinc-500 hidden sm:inline">
                   SYS_ID: PV-2026-TITAN
                 </span>
               </div>
@@ -1078,7 +1078,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
               className="group/portal relative inline-flex items-center gap-4 p-4 pr-6 rounded-2xl bg-black/60 hover:bg-[#FFCC00]/10 border border-[#FFCC00]/30 hover:border-[#FFCC00] backdrop-blur-xl transition-all duration-300 shadow-xl hover:shadow-[0_0_35px_rgba(255,204,0,0.25)] hover:scale-[1.02] active:scale-95 cursor-pointer shrink-0 overflow-hidden"
             >
               {/* Animated scanning laser line */}
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#FFCC00] to-transparent opacity-0 group-hover/portal:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-[#FFCC00] to-transparent opacity-0 group-hover/portal:opacity-100 transition-opacity duration-500" />
 
               <div className="w-12 h-12 rounded-xl bg-[#FFCC00] text-black flex items-center justify-center font-mono font-bold shadow-[0_4px_20px_rgba(255,204,0,0.4)] group-hover/portal:rotate-45 transition-transform duration-300">
                 <ArrowUpRight className="w-6 h-6" />
@@ -1087,14 +1087,14 @@ export default function Events({ introCompleted = true, setActivePage }) {
               <div className="text-left font-mono">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[10px] text-emerald-400 font-bold tracking-widest uppercase">
+                  <span className="text-[0.625rem] text-emerald-400 font-bold tracking-widest uppercase">
                     PORTAL ACTIVE
                   </span>
                 </div>
                 <div className="text-sm sm:text-base font-bold text-white group-hover/portal:text-[#FFCC00] transition-colors uppercase tracking-wider">
                   VISIT PROMPT VERSE SITE
                 </div>
-                <div className="text-[10px] text-zinc-400">
+                <div className="text-[0.625rem] text-zinc-400">
                   promptverse.celestius.in ↗
                 </div>
               </div>
@@ -1116,9 +1116,9 @@ export default function Events({ introCompleted = true, setActivePage }) {
               </span>
 
               {/* Sector Header */}
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-3">
-                  <div className="font-mono text-[10px] tracking-widest text-purple-400 font-bold uppercase flex items-center gap-2">
+                  <div className="font-mono text-[0.625rem] tracking-widest text-purple-400 font-bold uppercase flex items-center gap-2">
                     <span>SECTOR_01</span>
                   </div>
                   
@@ -1127,12 +1127,12 @@ export default function Events({ introCompleted = true, setActivePage }) {
                     <img 
                       src={promptVerse1Logo} 
                       alt="Prompt Verse 1.0 logo" 
-                      className="h-10 sm:h-12 w-auto object-contain max-w-[280px] sm:max-w-[340px] drop-shadow-[0_4px_20px_rgba(168,85,247,0.3)]"
+                      className="h-10 sm:h-12 w-auto object-contain max-w-[17.5rem] sm:max-w-[21.25rem] drop-shadow-[0_4px_20px_rgba(168,85,247,0.3)]"
                     />
                   </div>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 font-mono text-[10px] text-purple-300 font-bold tracking-wider uppercase flex items-center gap-1.5 shrink-0">
+                <div className="px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 font-mono text-[0.625rem] text-purple-300 font-bold tracking-wider uppercase flex items-center gap-1.5 shrink-0">
                   <Check className="w-3.5 h-3.5 text-purple-400 stroke-[2.5]" />
                   <span>CONCLUDED</span>
                 </div>
@@ -1144,28 +1144,28 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
               {/* 2-Phase Technical Crucible Pipeline */}
               <div className="space-y-2.5">
-                <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest flex items-center justify-between">
+                <div className="font-mono text-[0.625rem] text-zinc-500 uppercase tracking-widest flex items-center justify-between">
                   <span>CRUCIBLE STRUCTURE</span>
                   <span className="text-purple-400">[2 SECTIONS]</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 group-hover/sec1:border-purple-500/40 transition-colors space-y-1.5">
-                    <div className="font-mono text-[10px] text-purple-400 font-bold uppercase tracking-wider">
+                    <div className="font-mono text-[0.625rem] text-purple-400 font-bold uppercase tracking-wider">
                       SECTION 01 // WORKSHOP
                     </div>
                     <div className="font-mono text-xs font-bold text-white">Prompt Synthesis</div>
-                    <div className="text-[11px] text-zinc-400 font-sans leading-tight">
+                    <div className="text-[0.6875rem] text-zinc-400 font-sans leading-tight">
                       Context engineering, system prompting & LLM orchestration.
                     </div>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 group-hover/sec1:border-purple-500/40 transition-colors space-y-1.5">
-                    <div className="font-mono text-[10px] text-purple-400 font-bold uppercase tracking-wider">
+                    <div className="font-mono text-[0.625rem] text-purple-400 font-bold uppercase tracking-wider">
                       SECTION 02 // HACKATHON
                     </div>
                     <div className="font-mono text-xs font-bold text-white">Problem Build Sprint</div>
-                    <div className="text-[11px] text-zinc-400 font-sans leading-tight">
+                    <div className="text-[0.6875rem] text-zinc-400 font-sans leading-tight">
                       Constructing working solutions against live problem statements.
                     </div>
                   </div>
@@ -1174,7 +1174,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
               {/* Cohort Department Nodes */}
               <div className="space-y-2.5 pt-2">
-                <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
+                <div className="font-mono text-[0.625rem] text-zinc-500 uppercase tracking-widest">
                   PARTICIPATING ALLIED NODES
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -1202,9 +1202,9 @@ export default function Events({ introCompleted = true, setActivePage }) {
               </span>
 
               {/* Sector Header */}
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-3">
-                  <div className="font-mono text-[10px] tracking-widest text-[#FFCC00] font-bold uppercase flex items-center gap-2">
+                  <div className="font-mono text-[0.625rem] tracking-widest text-[#FFCC00] font-bold uppercase flex items-center gap-2">
                     <span>SECTOR_02</span>
                   </div>
                   
@@ -1213,12 +1213,12 @@ export default function Events({ introCompleted = true, setActivePage }) {
                     <img 
                       src={promptVerse2Logo} 
                       alt="Prompt Verse 2.0 logo" 
-                      className="h-10 sm:h-12 w-auto object-contain max-w-[290px] sm:max-w-[350px] drop-shadow-[0_4px_20px_rgba(255,204,0,0.3)]"
+                      className="h-10 sm:h-12 w-auto object-contain max-w-[18.125rem] sm:max-w-[21.875rem] drop-shadow-[0_4px_20px_rgba(255,204,0,0.3)]"
                     />
                   </div>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-full bg-[#FFCC00]/10 border border-[#FFCC00]/40 font-mono text-[10px] text-[#FFCC00] font-bold tracking-wider uppercase flex items-center gap-1.5 shrink-0">
+                <div className="px-3 py-1.5 rounded-full bg-[#FFCC00]/10 border border-[#FFCC00]/40 font-mono text-[0.625rem] text-[#FFCC00] font-bold tracking-wider uppercase flex items-center gap-1.5 shrink-0">
                   <Clock className="w-3.5 h-3.5 text-[#FFCC00] animate-spin [animation-duration:5s]" />
                   <span>SCHEDULED SOON</span>
                 </div>
@@ -1230,28 +1230,28 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
               {/* 2-Phase Technical Crucible Pipeline */}
               <div className="space-y-2.5">
-                <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest flex items-center justify-between">
+                <div className="font-mono text-[0.625rem] text-zinc-500 uppercase tracking-widest flex items-center justify-between">
                   <span>CRUCIBLE STRUCTURE</span>
                   <span className="text-[#FFCC00]">[2 SECTIONS]</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 group-hover/sec2:border-[#FFCC00]/40 transition-colors space-y-1.5">
-                    <div className="font-mono text-[10px] text-[#FFCC00] font-bold uppercase tracking-wider">
+                    <div className="font-mono text-[0.625rem] text-[#FFCC00] font-bold uppercase tracking-wider">
                       SECTION 01 // WORKSHOP
                     </div>
                     <div className="font-mono text-xs font-bold text-white">Applied Core AI</div>
-                    <div className="text-[11px] text-zinc-400 font-sans leading-tight">
+                    <div className="text-[0.6875rem] text-zinc-400 font-sans leading-tight">
                       Domain prompt systems for physical engineering & smart hardware.
                     </div>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 group-hover/sec2:border-[#FFCC00]/40 transition-colors space-y-1.5">
-                    <div className="font-mono text-[10px] text-[#FFCC00] font-bold uppercase tracking-wider">
+                    <div className="font-mono text-[0.625rem] text-[#FFCC00] font-bold uppercase tracking-wider">
                       SECTION 02 // HACKATHON
                     </div>
                     <div className="font-mono text-xs font-bold text-white">Core Build Sprint</div>
-                    <div className="text-[11px] text-zinc-400 font-sans leading-tight">
+                    <div className="text-[0.6875rem] text-zinc-400 font-sans leading-tight">
                       Cross-disciplinary challenge solving live industrial problem sets.
                     </div>
                   </div>
@@ -1260,7 +1260,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
               {/* Cohort Department Nodes */}
               <div className="space-y-2.5 pt-2">
-                <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
+                <div className="font-mono text-[0.625rem] text-zinc-500 uppercase tracking-widest">
                   TARGET CORE ENGINEERING NODES
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -1330,12 +1330,12 @@ export default function Events({ introCompleted = true, setActivePage }) {
         <div className="relative rounded-[2.5rem] border border-cyan-500/25 bg-gradient-to-b from-[#060e18] via-[#05070c] to-[#040508] shadow-[0_25px_90px_rgba(6,182,212,0.1)] overflow-hidden group/deadlock">
           
           {/* Subtle Ambient Cosmic Fluid Lighting from the Logo */}
-          <div className="absolute -top-32 -left-20 w-[450px] h-[450px] bg-cyan-500/12 rounded-full blur-[130px] pointer-events-none" />
-          <div className="absolute -bottom-32 -right-20 w-[450px] h-[450px] bg-[#FFCC00]/10 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute -top-32 -left-20 w-[28.125rem] h-[28.125rem] bg-cyan-500/12 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute -bottom-32 -right-20 w-[28.125rem] h-[28.125rem] bg-[#FFCC00]/10 rounded-full blur-[130px] pointer-events-none" />
           <div className="absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.07] pointer-events-none" />
 
           {/* Glowing Horizon Neon Line: Cyan transitioning to Amber */}
-          <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-cyan-400 to-[#FFCC00] opacity-80" />
+          <div className="h-[0.125rem] w-full bg-gradient-to-r from-transparent via-cyan-400 to-[#FFCC00] opacity-80" />
 
           <div className="p-6 sm:p-12 space-y-10">
             
@@ -1418,7 +1418,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 font-mono text-[11px] text-cyan-300 font-bold tracking-wider uppercase">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 font-mono text-[0.6875rem] text-cyan-300 font-bold tracking-wider uppercase">
                       <Swords className="w-3.5 h-3.5 text-cyan-400" />
                       <span>ROUND 01 // ELIMINATION</span>
                     </span>
@@ -1450,7 +1450,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 border border-[#FFCC00]/30 font-mono text-[11px] text-[#FFCC00] font-bold tracking-wider uppercase">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 border border-[#FFCC00]/30 font-mono text-[0.6875rem] text-[#FFCC00] font-bold tracking-wider uppercase">
                       <Code2 className="w-3.5 h-3.5 text-[#FFCC00]" />
                       <span>ROUND 02 // FINALS</span>
                     </span>
@@ -1487,7 +1487,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
           {/* Left Column: Pure Typography & Action CTA (Zero Clutter, Zero Extra Badges) */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
-              <span className="font-mono text-[11px] text-[#FFCC00] uppercase tracking-widest flex items-center gap-2">
+              <span className="font-mono text-[0.6875rem] text-[#FFCC00] uppercase tracking-widest flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00] animate-pulse" />
                 // INITIATIVES & CHRONICLE
               </span>
@@ -1584,7 +1584,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                   <div className="absolute inset-0 nothing-dot-grid opacity-10 pointer-events-none group-hover:opacity-20 transition-opacity" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end justify-between p-4">
                     <span className="font-mono text-xs text-[#FFCC00] font-bold tracking-wider">[CLICK TO VIEW]</span>
-                    <span className="font-mono text-[10px] text-zinc-400">#{String(index + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-[0.625rem] text-zinc-400">#{String(index + 1).padStart(2, '0')}</span>
                   </div>
                 </div>
               ))}
@@ -1604,8 +1604,8 @@ export default function Events({ introCompleted = true, setActivePage }) {
           onTouchMove={handleTouchMove}
         >
           {/* Cosmic Nebula Glow */}
-          <div className="absolute top-1/4 -left-20 w-[600px] h-[600px] bg-[#FFCC00]/6 rounded-full blur-[150px] pointer-events-none" />
-          <div className="absolute top-1/2 -right-20 w-[600px] h-[600px] bg-purple-600/8 rounded-full blur-[150px] pointer-events-none" />
+          <div className="absolute top-1/4 -left-20 w-[37.5rem] h-[37.5rem] bg-[#FFCC00]/6 rounded-full blur-[150px] pointer-events-none" />
+          <div className="absolute top-1/2 -right-20 w-[37.5rem] h-[37.5rem] bg-purple-600/8 rounded-full blur-[150px] pointer-events-none" />
 
           {/* Top Floating HUD Bar */}
           <div className="absolute top-4 left-4 right-4 z-40 flex items-center justify-between pointer-events-none">
@@ -1661,7 +1661,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
                 transformOrigin: 'center center'
               }}
             >
-              <div className="flex gap-6 sm:gap-8 items-start justify-center min-w-[1300px] sm:min-w-[1600px] lg:min-w-[1900px] px-8 sm:px-14 py-20 preserve-3d">
+              <div className="flex gap-6 sm:gap-8 items-start justify-center min-w-[81.25rem] sm:min-w-[100rem] lg:min-w-[118.75rem] px-8 sm:px-14 py-20 preserve-3d">
                 {spatialColumns.map((columnPhotos, colIndex) => {
                   return (
                     <div 
@@ -1776,7 +1776,7 @@ export default function Events({ introCompleted = true, setActivePage }) {
 
           {/* Bottom Keyboard Navigation Telemetry Hints */}
           <div 
-            className="flex items-center gap-3 text-[10px] font-mono text-zinc-500 tracking-widest uppercase z-10 pb-1 sm:pb-2"
+            className="flex items-center gap-3 text-[0.625rem] font-mono text-zinc-500 tracking-widest uppercase z-10 pb-1 sm:pb-2"
             onClick={(e) => e.stopPropagation()}
           >
             <span className="hidden sm:inline">[← PREVIOUS]</span>

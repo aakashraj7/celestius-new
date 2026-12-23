@@ -279,7 +279,7 @@ export default function Recruitment({
             </h2>
 
             {/* Subtle Tracking Status Line */}
-            <p className="font-mono text-[11px] sm:text-xs text-zinc-500 uppercase tracking-[0.25em] transition-opacity duration-300">
+            <p className="font-mono text-[0.6875rem] sm:text-xs text-zinc-500 uppercase tracking-[0.25em] transition-opacity duration-300">
               {(phase === 'decrypting-1' || phase === 'holding-1') && '[ VERIFYING REALTIME RECRUITMENT STATUS ]'}
               {(phase === 'morphing' || phase === 'holding-2') && '[ DECODING CONSTELLATION TELEMETRY BUFFER ]'}
               {phase === 'dissolving' && '[ MATRIX SYNCHRONIZED // MATERIALIZING CONTENT ]'}
@@ -348,7 +348,7 @@ export default function Recruitment({
                 
                 {/* Vertical Hairline Divider: Laser curtain draw from top to bottom */}
                 <div 
-                  className="hidden lg:block absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top"
+                  className="hidden lg:block absolute left-0 top-0 bottom-0 w-[0.0625rem] bg-white/10 origin-top"
                   style={{ 
                     animation: 'verticalLineDrawDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both',
                     transformOrigin: 'top'
@@ -357,7 +357,7 @@ export default function Recruitment({
 
                 {/* Mobile horizontal divider */}
                 <div 
-                  className="block lg:hidden w-full h-[1px] bg-white/10 origin-center"
+                  className="block lg:hidden w-full h-[0.0625rem] bg-white/10 origin-center"
                   style={{ 
                     animation: 'rulerLaserDraw 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both',
                     transformOrigin: 'center'

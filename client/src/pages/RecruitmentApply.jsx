@@ -859,7 +859,7 @@ function IdBadgeBarcode({ className = "" }) {
     1, 3, 2, 1, 2, 3, 1, 4, 2, 1
   ];
   return (
-    <div className={`flex items-stretch gap-[1.5px] h-7 opacity-80 select-none ${className}`}>
+    <div className={`flex items-stretch gap-[0.09375rem] h-7 opacity-80 select-none ${className}`}>
       {barPattern.map((w, i) => (
         <span
           key={i}
@@ -878,14 +878,14 @@ function LanyardHook({ className = "" }) {
     <div className={`flex flex-col items-center select-none pointer-events-none -mb-3 z-30 relative ${className}`}>
       {/* Fabric Lanyard Ribbon */}
       <div className="w-9 h-11 bg-gradient-to-b from-zinc-400 via-zinc-100 to-zinc-300 rounded-t-sm shadow-md relative overflow-hidden border-x border-zinc-400/90">
-        <div className="absolute inset-y-0 left-1.5 w-[1px] bg-zinc-400/50" />
-        <div className="absolute inset-y-0 right-1.5 w-[1px] bg-zinc-400/50" />
-        <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-zinc-300" />
+        <div className="absolute inset-y-0 left-1.5 w-[0.0625rem] bg-zinc-400/50" />
+        <div className="absolute inset-y-0 right-1.5 w-[0.0625rem] bg-zinc-400/50" />
+        <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[0.09375rem] bg-zinc-300" />
       </div>
 
       {/* Metal Crimp Clamp */}
       <div className="w-10 h-3 bg-gradient-to-r from-zinc-500 via-zinc-200 to-zinc-600 rounded-[2px] shadow-sm -mt-0.5 border border-zinc-400 flex items-center justify-center">
-        <div className="w-6 h-[1px] bg-zinc-700/60" />
+        <div className="w-6 h-[0.0625rem] bg-zinc-700/60" />
       </div>
 
       {/* Steel Swivel Ring */}
@@ -2032,7 +2032,7 @@ export default function RecruitmentApply({
                 <span className="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">
                   Quick Career Tip · Digital Presence
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                   Stay Ahead
                 </span>
               </div>
@@ -2044,7 +2044,7 @@ export default function RecruitmentApply({
                   href="https://github.com/signup"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-zinc-200 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[0.6875rem] font-mono text-zinc-200 hover:text-white transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span>Create GitHub</span>
@@ -2054,7 +2054,7 @@ export default function RecruitmentApply({
                   href="https://www.linkedin.com/signup"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 border border-[#0A66C2]/30 text-[11px] font-mono text-sky-200 hover:text-sky-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 border border-[#0A66C2]/30 text-[0.6875rem] font-mono text-sky-200 hover:text-sky-100 transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                   <span>Create LinkedIn</span>
@@ -2080,7 +2080,7 @@ export default function RecruitmentApply({
                 <span className="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">
                   Quick Career Tip · Code Portfolio
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                   Stay Ahead
                 </span>
               </div>
@@ -2092,7 +2092,7 @@ export default function RecruitmentApply({
                   href="https://github.com/signup"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-zinc-200 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[0.6875rem] font-mono text-zinc-200 hover:text-white transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span>Create GitHub Account</span>
@@ -2118,7 +2118,7 @@ export default function RecruitmentApply({
                 <span className="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">
                   Quick Career Tip · Professional Network
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                   Stay Ahead
                 </span>
               </div>
@@ -2130,7 +2130,7 @@ export default function RecruitmentApply({
                   href="https://www.linkedin.com/signup"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 border border-[#0A66C2]/30 text-[11px] font-mono text-sky-200 hover:text-sky-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 border border-[#0A66C2]/30 text-[0.6875rem] font-mono text-sky-200 hover:text-sky-100 transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                   <span>Create LinkedIn Profile</span>
@@ -2179,7 +2179,7 @@ export default function RecruitmentApply({
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/15 hover:border-[#FFCC00]/50 text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer group shadow-sm shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#FFCC00] transition-transform group-hover:-translate-x-1" />
-              <span className="font-semibold tracking-wide uppercase text-[11px]">Back to Roles</span>
+              <span className="font-semibold tracking-wide uppercase text-[0.6875rem]">Back to Roles</span>
             </button>
 
             {/* Mobile-only Step Counter pill (aligned across from Back button) */}
@@ -2221,7 +2221,7 @@ export default function RecruitmentApply({
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 font-sans flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>Complete the details below to submit your recruitment application.</span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#FFCC00] bg-[#FFCC00]/10 border border-[#FFCC00]/25 px-2 py-0.5 rounded-md">
+            <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono text-[#FFCC00] bg-[#FFCC00]/10 border border-[#FFCC00]/25 px-2 py-0.5 rounded-md">
               <Clock className="w-3 h-3 text-[#FFCC00]" />
               <span>Registrations will be closing soon</span>
             </span>
@@ -2255,7 +2255,7 @@ export default function RecruitmentApply({
                           : 'bg-white/10 group-hover:bg-white/20'
                     }`} 
                   />
-                  <span className={`text-[11px] font-mono hidden sm:inline-block transition-colors ${
+                  <span className={`text-[0.6875rem] font-mono hidden sm:inline-block transition-colors ${
                     isCurrent 
                       ? 'text-[#FFCC00] font-bold' 
                       : isCompleted 
@@ -2272,7 +2272,7 @@ export default function RecruitmentApply({
 
         {/* Discreet Saved Draft Indicator */}
         {hasRestoredDraft && currentStep > 1 && !submitResult && (
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/5 text-[11px] font-mono text-zinc-500">
+          <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/5 text-[0.6875rem] font-mono text-zinc-500">
             <span>Resumed from saved draft (Step 0{currentStep})</span>
             <button
               onClick={handleResetDraft}
@@ -2294,15 +2294,15 @@ export default function RecruitmentApply({
       >
         {/* Layer 1: Massive Ambient Liquid Mesh Aurora with Deep Diffuse Blur */}
         <div 
-          className="absolute -top-32 -left-32 w-[460px] h-[460px] rounded-full blur-[140px] pointer-events-none animate-bubble-1 opacity-50 transition-colors duration-700"
+          className="absolute -top-32 -left-32 w-[28.75rem] h-[28.75rem] rounded-full blur-[140px] pointer-events-none animate-bubble-1 opacity-50 transition-colors duration-700"
           style={{ backgroundColor: activePlanet.aura1 }}
         />
         <div 
-          className="absolute -bottom-36 -right-36 w-[480px] h-[480px] rounded-full blur-[150px] pointer-events-none animate-bubble-2 opacity-40 transition-colors duration-700"
+          className="absolute -bottom-36 -right-36 w-[30rem] h-[30rem] rounded-full blur-[150px] pointer-events-none animate-bubble-2 opacity-40 transition-colors duration-700"
           style={{ backgroundColor: activePlanet.aura2 }}
         />
         <div 
-          className="absolute top-1/2 left-1/3 w-[360px] h-[360px] rounded-full blur-[120px] pointer-events-none animate-bubble-3 opacity-25 transition-colors duration-700"
+          className="absolute top-1/2 left-1/3 w-[22.5rem] h-[22.5rem] rounded-full blur-[120px] pointer-events-none animate-bubble-3 opacity-25 transition-colors duration-700"
           style={{ backgroundColor: isTech ? '#D97706' : '#38BDF8' }}
         />
 
@@ -2499,7 +2499,7 @@ export default function RecruitmentApply({
                       }`}
                     />
                     {stepErrors.Name && (
-                      <p className="text-[11px] text-red-400 font-mono">{stepErrors.Name}</p>
+                      <p className="text-[0.6875rem] text-red-400 font-mono">{stepErrors.Name}</p>
                     )}
                   </div>
 
@@ -2521,7 +2521,7 @@ export default function RecruitmentApply({
                       }`}
                     />
                     {stepErrors.regNumber && (
-                      <p className="text-[11px] text-red-400 font-mono">{stepErrors.regNumber}</p>
+                      <p className="text-[0.6875rem] text-red-400 font-mono">{stepErrors.regNumber}</p>
                     )}
                   </div>
                 </div>
@@ -2549,12 +2549,12 @@ export default function RecruitmentApply({
                         Personal Email * <span className="text-zinc-500 font-normal">(@gmail.com)</span>
                       </label>
                       {personalEmailStatus === 'checking' && (
-                        <span className="text-[10px] text-zinc-500 font-mono flex items-center gap-1">
+                        <span className="text-[0.625rem] text-zinc-500 font-mono flex items-center gap-1">
                           <Loader2 className="w-2.5 h-2.5 animate-spin" /> Checking...
                         </span>
                       )}
                       {personalEmailStatus === 'valid' && (
-                        <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                        <span className="text-[0.625rem] text-emerald-400 font-mono flex items-center gap-1">
                           <Check className="w-2.5 h-2.5" /> Available
                         </span>
                       )}
@@ -2575,9 +2575,9 @@ export default function RecruitmentApply({
                       }`}
                     />
                     {stepErrors.personalEmail ? (
-                      <p className="text-[11px] text-red-400 font-mono">{stepErrors.personalEmail}</p>
+                      <p className="text-[0.6875rem] text-red-400 font-mono">{stepErrors.personalEmail}</p>
                     ) : personalEmailConflictMsg ? (
-                      <p className="text-[11px] text-amber-400 font-mono">{personalEmailConflictMsg}</p>
+                      <p className="text-[0.6875rem] text-amber-400 font-mono">{personalEmailConflictMsg}</p>
                     ) : null}
                   </div>
 
@@ -2587,12 +2587,12 @@ export default function RecruitmentApply({
                         Mobile Number *
                       </label>
                       {mobileStatus === 'checking' && (
-                        <span className="text-[10px] text-zinc-500 font-mono flex items-center gap-1">
+                        <span className="text-[0.625rem] text-zinc-500 font-mono flex items-center gap-1">
                           <Loader2 className="w-2.5 h-2.5 animate-spin" /> Checking...
                         </span>
                       )}
                       {mobileStatus === 'valid' && (
-                        <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                        <span className="text-[0.625rem] text-emerald-400 font-mono flex items-center gap-1">
                           <Check className="w-2.5 h-2.5" /> Available
                         </span>
                       )}
@@ -2619,9 +2619,9 @@ export default function RecruitmentApply({
                       />
                     </div>
                     {stepErrors.mobileNumber ? (
-                      <p className="text-[11px] text-red-400 font-mono">{stepErrors.mobileNumber}</p>
+                      <p className="text-[0.6875rem] text-red-400 font-mono">{stepErrors.mobileNumber}</p>
                     ) : mobileConflictMsg ? (
-                      <p className="text-[11px] text-amber-400 font-mono">{mobileConflictMsg}</p>
+                      <p className="text-[0.6875rem] text-amber-400 font-mono">{mobileConflictMsg}</p>
                     ) : null}
                   </div>
 
@@ -2631,12 +2631,12 @@ export default function RecruitmentApply({
                         College / University Email <span className="text-zinc-500 font-normal">(Optional · @citchennai.net)</span>
                       </label>
                       {emailStatus === 'checking' && (
-                        <span className="text-[10px] text-zinc-500 font-mono flex items-center gap-1">
+                        <span className="text-[0.625rem] text-zinc-500 font-mono flex items-center gap-1">
                           <Loader2 className="w-2.5 h-2.5 animate-spin" /> Checking...
                         </span>
                       )}
                       {emailStatus === 'valid' && (
-                        <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                        <span className="text-[0.625rem] text-emerald-400 font-mono flex items-center gap-1">
                           <Check className="w-2.5 h-2.5" /> Available
                         </span>
                       )}
@@ -2657,9 +2657,9 @@ export default function RecruitmentApply({
                       }`}
                     />
                     {stepErrors.email ? (
-                      <p className="text-[11px] text-red-400 font-mono">{stepErrors.email}</p>
+                      <p className="text-[0.6875rem] text-red-400 font-mono">{stepErrors.email}</p>
                     ) : emailConflictMsg ? (
-                      <p className="text-[11px] text-amber-400 font-mono">{emailConflictMsg}</p>
+                      <p className="text-[0.6875rem] text-amber-400 font-mono">{emailConflictMsg}</p>
                     ) : null}
                   </div>
                 </div>
@@ -2705,7 +2705,7 @@ export default function RecruitmentApply({
                     </label>
                     <div className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 rounded-xl text-zinc-400 font-mono text-sm flex items-center justify-between cursor-not-allowed">
                       <span>1st Year</span>
-                      <span className="text-[10px] text-zinc-500">[Locked]</span>
+                      <span className="text-[0.625rem] text-zinc-500">[Locked]</span>
                     </div>
                   </div>
 
@@ -2728,7 +2728,7 @@ export default function RecruitmentApply({
                       }`}
                     />
                     {stepErrors.section && (
-                      <p className="text-[11px] text-red-400 font-mono">{stepErrors.section}</p>
+                      <p className="text-[0.6875rem] text-red-400 font-mono">{stepErrors.section}</p>
                     )}
                   </div>
                 </div>
@@ -2774,7 +2774,7 @@ export default function RecruitmentApply({
                             >
                               <SelectedRoleIcon className="w-3 h-3" />
                             </div>
-                            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                            <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-wider text-white">
                               {formData.role === 'Tech' ? 'TECH TRACK' : 'NON-TECH TRACK'}
                             </span>
                           </div>
@@ -2869,7 +2869,7 @@ export default function RecruitmentApply({
                                 </div>
 
                                 {isRoleClosed ? (
-                                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1 shrink-0">
+                                  <span className="px-1.5 py-0.5 rounded text-[0.5625rem] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1 shrink-0">
                                     <Lock className="w-2.5 h-2.5" />
                                     <span>CLOSED</span>
                                   </span>
@@ -2932,7 +2932,7 @@ export default function RecruitmentApply({
                             </div>
 
                             <span 
-                              className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold border hidden sm:inline-block"
+                              className="px-2.5 py-0.5 rounded-full font-mono text-[0.625rem] font-semibold border hidden sm:inline-block"
                               style={{
                                 borderColor: `${accentColor}50`,
                                 backgroundColor: `${accentColor}10`,
@@ -3056,13 +3056,13 @@ export default function RecruitmentApply({
                       )}
                     </div>
                     {stepErrors.githubUsername && (
-                      <p className="text-[11px] text-red-400 font-mono flex items-center gap-1.5">
+                      <p className="text-[0.6875rem] text-red-400 font-mono flex items-center gap-1.5">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         {stepErrors.githubUsername}
                       </p>
                     )}
                     {githubError && !stepErrors.githubUsername && (
-                      <p className="text-[11px] text-amber-400/90 font-mono flex items-center gap-1.5">
+                      <p className="text-[0.6875rem] text-amber-400/90 font-mono flex items-center gap-1.5">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-400" />
                         {githubError}
                       </p>
@@ -3099,7 +3099,7 @@ export default function RecruitmentApply({
                       )}
                     </div>
                     {stepErrors.linkedinUsername && (
-                      <p className="text-[11px] text-red-400 font-mono flex items-center gap-1.5">
+                      <p className="text-[0.6875rem] text-red-400 font-mono flex items-center gap-1.5">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         {stepErrors.linkedinUsername}
                       </p>
@@ -3110,12 +3110,12 @@ export default function RecruitmentApply({
                 {/* Interactive GitHub Profile Selection Result Card */}
                 {githubData && (
                   <div className="space-y-2 pt-1 animate-step-enter">
-                    <div className="flex items-center justify-between text-[11px] font-mono">
+                    <div className="flex items-center justify-between text-[0.6875rem] font-mono">
                       <span className="text-zinc-400 uppercase tracking-wider flex items-center gap-1.5 font-semibold">
                         <Github className="w-3.5 h-3.5 text-zinc-300" />
                         Search Result (1 found)
                       </span>
-                      <span className={`text-[11px] font-mono flex items-center gap-1 font-semibold ${
+                      <span className={`text-[0.6875rem] font-mono flex items-center gap-1 font-semibold ${
                         githubDuplicateError
                           ? 'text-red-400'
                           : formData.githubConfirmed
@@ -3242,15 +3242,15 @@ export default function RecruitmentApply({
                               {githubData.name || githubData.login}
                             </span>
                             {githubDuplicateError ? (
-                              <span className="px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-[10px] tracking-wider uppercase font-bold">
+                              <span className="px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-[0.625rem] tracking-wider uppercase font-bold">
                                 Already Registered
                               </span>
                             ) : formData.githubConfirmed ? (
-                              <span className="px-2 py-0.5 rounded-md bg-[#FFCC00]/20 border border-[#FFCC00]/40 text-[#FFCC00] font-mono text-[10px] font-bold tracking-wider uppercase inline-flex items-center gap-1">
+                              <span className="px-2 py-0.5 rounded-md bg-[#FFCC00]/20 border border-[#FFCC00]/40 text-[#FFCC00] font-mono text-[0.625rem] font-bold tracking-wider uppercase inline-flex items-center gap-1">
                                 <Check className="w-2.5 h-2.5 stroke-[3]" /> Selected
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-zinc-400 font-mono text-[10px] tracking-wider uppercase group-hover:border-amber-400/40 group-hover:text-amber-300 transition-colors">
+                              <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-zinc-400 font-mono text-[0.625rem] tracking-wider uppercase group-hover:border-amber-400/40 group-hover:text-amber-300 transition-colors">
                                 Click to Select
                               </span>
                             )}
@@ -3262,7 +3262,7 @@ export default function RecruitmentApply({
                             {githubData.bio && (
                               <>
                                 <span className="hidden sm:inline">•</span>
-                                <span className="truncate max-w-[240px] text-zinc-400 hidden sm:inline">{githubData.bio}</span>
+                                <span className="truncate max-w-[15rem] text-zinc-400 hidden sm:inline">{githubData.bio}</span>
                               </>
                             )}
                           </div>
@@ -3307,17 +3307,17 @@ export default function RecruitmentApply({
                     {/* Helper status text below card */}
                     <div className="flex items-center justify-between px-1">
                       {githubDuplicateError ? (
-                        <p className="text-[11px] text-red-400 font-mono flex items-center gap-1.5">
+                        <p className="text-[0.6875rem] text-red-400 font-mono flex items-center gap-1.5">
                           <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
                           {githubDuplicateError}
                         </p>
                       ) : formData.githubConfirmed ? (
-                        <p className="text-[11px] text-emerald-400 font-mono flex items-center gap-1.5">
+                        <p className="text-[0.6875rem] text-emerald-400 font-mono flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           GitHub profile confirmed and connected to your application.
                         </p>
                       ) : (
-                        <p className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
+                        <p className="text-[0.6875rem] text-zinc-400 font-mono flex items-center gap-1.5">
                           <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                           Click the card above to verify and confirm that this account belongs to you.
                         </p>
@@ -3334,12 +3334,12 @@ export default function RecruitmentApply({
 
                   return (
                     <div className="space-y-2 pt-1 animate-step-enter">
-                      <div className="flex items-center justify-between text-[11px] font-mono">
+                      <div className="flex items-center justify-between text-[0.6875rem] font-mono">
                         <span className="text-zinc-400 uppercase tracking-wider flex items-center gap-1.5 font-semibold">
                           <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
                           LinkedIn Profile Link
                         </span>
-                        <span className={`text-[11px] font-mono flex items-center gap-1 font-semibold ${
+                        <span className={`text-[0.6875rem] font-mono flex items-center gap-1 font-semibold ${
                           linkedinDuplicateError
                             ? 'text-red-400'
                             : formData.linkedinConfirmed
@@ -3409,23 +3409,23 @@ export default function RecruitmentApply({
                                 in/{cleanSlug}
                               </span>
                               {linkedinDuplicateError ? (
-                                <span className="px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-[10px] tracking-wider uppercase font-bold">
+                                <span className="px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-[0.625rem] tracking-wider uppercase font-bold">
                                   Already Registered
                                 </span>
                               ) : formData.linkedinConfirmed ? (
-                                <span className="px-2 py-0.5 rounded-md bg-[#FFCC00]/20 border border-[#FFCC00]/40 text-[#FFCC00] font-mono text-[10px] font-bold tracking-wider uppercase inline-flex items-center gap-1">
+                                <span className="px-2 py-0.5 rounded-md bg-[#FFCC00]/20 border border-[#FFCC00]/40 text-[#FFCC00] font-mono text-[0.625rem] font-bold tracking-wider uppercase inline-flex items-center gap-1">
                                   <Check className="w-2.5 h-2.5 stroke-[3]" /> Confirmed
                                 </span>
                               ) : !isFormatValid ? (
-                                <span className="px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-[10px] tracking-wider uppercase">
+                                <span className="px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-mono text-[0.625rem] tracking-wider uppercase">
                                   Invalid Handle
                                 </span>
                               ) : linkedinValidated ? (
-                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] tracking-wider uppercase">
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-[0.625rem] tracking-wider uppercase">
                                   Validated
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-zinc-400 font-mono text-[10px] tracking-wider uppercase">
+                                <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-zinc-400 font-mono text-[0.625rem] tracking-wider uppercase">
                                   Validate First
                                 </span>
                               )}
@@ -3560,11 +3560,11 @@ export default function RecruitmentApply({
                             I confirm this is my LinkedIn profile
                           </span>
                           {linkedinDuplicateError ? (
-                            <span className="block text-[10px] text-red-400 mt-0.5">
+                            <span className="block text-[0.625rem] text-red-400 mt-0.5">
                               (This profile is already registered and cannot be selected)
                             </span>
                           ) : !linkedinValidated && isFormatValid ? (
-                            <span className="block text-[10px] text-amber-400/90 mt-0.5">
+                            <span className="block text-[0.625rem] text-amber-400/90 mt-0.5">
                               (Click &quot;Validate&quot; above first to enable confirmation)
                             </span>
                           ) : null}
@@ -3574,27 +3574,27 @@ export default function RecruitmentApply({
                       {/* Helper status text below card */}
                       <div className="flex items-center justify-between px-1">
                         {linkedinDuplicateError ? (
-                          <p className="text-[11px] text-red-400 font-mono flex items-center gap-1.5">
+                          <p className="text-[0.6875rem] text-red-400 font-mono flex items-center gap-1.5">
                             <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
                             {linkedinDuplicateError}
                           </p>
                         ) : formData.linkedinConfirmed ? (
-                          <p className="text-[11px] text-emerald-400 font-mono flex items-center gap-1.5">
+                          <p className="text-[0.6875rem] text-emerald-400 font-mono flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                             LinkedIn profile confirmed and connected to your application.
                           </p>
                         ) : !linkedinValidated ? (
-                          <p className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
+                          <p className="text-[0.6875rem] text-zinc-400 font-mono flex items-center gap-1.5">
                             <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                             Click <strong>Validate</strong> to test your profile in a new tab first.
                           </p>
                         ) : isFormatValid ? (
-                          <p className="text-[11px] text-amber-300 font-mono flex items-center gap-1.5">
+                          <p className="text-[0.6875rem] text-amber-300 font-mono flex items-center gap-1.5">
                             <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                             Profile opened in new tab. Check the box above if it loaded without a 404 error.
                           </p>
                         ) : (
-                          <p className="text-[11px] text-red-400 font-mono flex items-center gap-1.5">
+                          <p className="text-[0.6875rem] text-red-400 font-mono flex items-center gap-1.5">
                             <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
                             LinkedIn handle must be 3–100 characters and contain only letters, numbers, and hyphens.
                           </p>
@@ -3644,7 +3644,7 @@ export default function RecruitmentApply({
                     {/* ======================================================== */}
                     {/* 1. LEFT: SINGLE GLASSY HANGING FRONT ID BADGE (lg:col-span-5) */}
                     {/* ======================================================== */}
-                    <div className="lg:col-span-5 flex flex-col items-center w-full max-w-[340px] sm:max-w-[360px] mx-auto animate-id-card-drop">
+                    <div className="lg:col-span-5 flex flex-col items-center w-full max-w-[21.25rem] sm:max-w-[22.5rem] mx-auto animate-id-card-drop">
                       <div className="w-full flex flex-col items-center animate-badge-sway origin-top transition-transform">
                         {/* Realistic Chrome Swivel Lanyard Clasp */}
                         <LanyardHook />
@@ -3672,7 +3672,7 @@ export default function RecruitmentApply({
                           </div>
 
                           {/* Left-edge stacked triangles (Signature Reference Element) */}
-                          <div className={`absolute top-20 left-4 flex flex-col gap-1 text-[8px] font-mono select-none ${isTech ? 'text-zinc-950/70' : 'text-white/80'}`}>
+                          <div className={`absolute top-20 left-4 flex flex-col gap-1 text-[0.5rem] font-mono select-none ${isTech ? 'text-zinc-950/70' : 'text-white/80'}`}>
                             <span>▲</span>
                             <span>▲</span>
                             <span>▲</span>
@@ -3680,10 +3680,10 @@ export default function RecruitmentApply({
                           </div>
 
                           {/* Top URL / Subtitle */}
-                          <div className={`absolute top-3.5 left-6 text-[10px] font-mono tracking-widest uppercase font-bold z-20 ${isTech ? 'text-zinc-950' : 'text-white'}`}>
+                          <div className={`absolute top-3.5 left-6 text-[0.625rem] font-mono tracking-widest uppercase font-bold z-20 ${isTech ? 'text-zinc-950' : 'text-white'}`}>
                             CELESTIUS
                           </div>
-                          <div className="absolute top-3.5 right-6 text-[10px] font-mono tracking-widest uppercase font-bold z-20 text-zinc-950">
+                          <div className="absolute top-3.5 right-6 text-[0.625rem] font-mono tracking-widest uppercase font-bold z-20 text-zinc-950">
                             {cardTheme.tag}
                           </div>
                         </div>
@@ -3725,7 +3725,7 @@ export default function RecruitmentApply({
                           </div>
 
                           {/* Right edge small triangles on dark body */}
-                          <div className="absolute top-12 right-4 flex flex-col gap-1 text-[8px] text-white/30 font-mono select-none">
+                          <div className="absolute top-12 right-4 flex flex-col gap-1 text-[0.5rem] text-white/30 font-mono select-none">
                             <span>▲</span>
                             <span>▲</span>
                             <span>▲</span>
@@ -3736,22 +3736,22 @@ export default function RecruitmentApply({
                         {/* Bottom Divided Info Columns */}
                         <div className="mx-5 mt-5 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-3 text-left text-xs font-mono z-10">
                           <div>
-                            <span className="text-[10px] text-zinc-400 uppercase font-semibold block">ACADEMICS</span>
+                            <span className="text-[0.625rem] text-zinc-400 uppercase font-semibold block">ACADEMICS</span>
                             <p className="text-white font-bold text-xs truncate mt-0.5">{formData.regNumber || 'PENDING'}</p>
-                            <p className="text-zinc-300 text-[11px] truncate">{formData.department} · Sec {formData.section || 'NIL'}</p>
+                            <p className="text-zinc-300 text-[0.6875rem] truncate">{formData.department} · Sec {formData.section || 'NIL'}</p>
                           </div>
 
                           <div>
-                            <span className="text-[10px] text-zinc-400 uppercase font-semibold block">CONTACT</span>
+                            <span className="text-[0.625rem] text-zinc-400 uppercase font-semibold block">CONTACT</span>
                             <p className="text-white font-bold text-xs truncate mt-0.5">+91 {formData.mobileNumber || '—'}</p>
-                            <p className="text-zinc-300 text-[11px] truncate" title={formData.personalEmail || formData.email}>{formData.personalEmail || formData.email || '—'}</p>
+                            <p className="text-zinc-300 text-[0.6875rem] truncate" title={formData.personalEmail || formData.email}>{formData.personalEmail || formData.email || '—'}</p>
                           </div>
                         </div>
 
                         {/* Integrated Bottom Barcode & Registration ID Strip */}
                         <div className="mx-5 my-4 pt-3 border-t border-white/10 flex flex-col items-center justify-center gap-1 z-10">
                           <IdBadgeBarcode />
-                          <span className="text-[9px] font-mono text-zinc-400 block tracking-widest uppercase mt-0.5">
+                          <span className="text-[0.5625rem] font-mono text-zinc-400 block tracking-widest uppercase mt-0.5">
                             Reg-{formData.regNumber || '2026-2030'}
                           </span>
                         </div>
@@ -3809,7 +3809,7 @@ export default function RecruitmentApply({
                           </button>
                         </div>
                         <div className="text-xs font-mono">
-                          <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Candidate Full Name</span>
+                          <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Candidate Full Name</span>
                           <span className="text-white font-medium text-sm block mt-0.5 truncate">
                             {formData.Name || '—'}
                           </span>
@@ -3841,19 +3841,19 @@ export default function RecruitmentApply({
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Personal Email</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Personal Email</span>
                             <span className="text-white font-medium text-xs block mt-0.5 truncate" title={formData.personalEmail}>
                               {formData.personalEmail || '—'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Mobile Number</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Mobile Number</span>
                             <span className="text-white font-medium text-xs block mt-0.5">
                               {formData.mobileNumber ? `+91 ${formData.mobileNumber}` : '—'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">College Email</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">College Email</span>
                             <span className="text-white font-medium text-xs block mt-0.5 truncate" title={formData.email}>
                               {formData.email || 'Not Provided'}
                             </span>
@@ -3886,25 +3886,25 @@ export default function RecruitmentApply({
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Register No.</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Register No.</span>
                             <span className="text-white font-bold text-xs block mt-0.5 truncate">
                               {formData.regNumber || '—'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Department</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Department</span>
                             <span className="text-white font-medium text-xs block mt-0.5 truncate">
                               {formData.department || 'CSE'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Section</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Section</span>
                             <span className="text-white font-medium text-xs block mt-0.5">
                               {formData.section ? `Sec ${formData.section}` : 'NIL'}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Year of Study</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Year of Study</span>
                             <span className="text-white font-medium text-xs block mt-0.5">
                               {formData.year || '1st Year'}
                             </span>
@@ -3937,14 +3937,14 @@ export default function RecruitmentApply({
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono">
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Track Division</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Track Division</span>
                             <span className="text-white font-semibold text-xs inline-flex items-center gap-1.5 mt-0.5">
                               <span className={`w-2 h-2 rounded-full ${isTech ? 'bg-amber-400' : 'bg-sky-400'}`} />
                               {formData.role} Division
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">Applied Role</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">Applied Role</span>
                             <span className="text-white font-bold text-xs flex items-center gap-1.5 mt-0.5">
                               <SelectedRoleIcon className="w-3.5 h-3.5" style={{ color: cardTheme.accent }} />
                               {formData.subRole}
@@ -3978,18 +3978,18 @@ export default function RecruitmentApply({
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono">
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">GitHub Handle</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">GitHub Handle</span>
                             <span className="text-white font-medium text-xs flex items-center gap-1.5 mt-0.5 truncate">
                               <Github className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                               {formData.githubUsername ? (
                                 <span className="inline-flex items-center gap-1.5 flex-wrap">
                                   <span>@{formData.githubUsername.replace(/^@/, '')}</span>
                                   {formData.githubConfirmed ? (
-                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#FFCC00]/15 border border-[#FFCC00]/30 text-[#FFCC00] text-[9px] font-mono font-semibold">
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#FFCC00]/15 border border-[#FFCC00]/30 text-[#FFCC00] text-[0.5625rem] font-mono font-semibold">
                                       <Check className="w-2.5 h-2.5 stroke-[2.5]" /> Verified
                                     </span>
                                   ) : (
-                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-zinc-500/15 border border-zinc-500/30 text-zinc-400 text-[9px] font-mono">
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-zinc-500/15 border border-zinc-500/30 text-zinc-400 text-[0.5625rem] font-mono">
                                       Unconfirmed
                                     </span>
                                   )}
@@ -3998,18 +3998,18 @@ export default function RecruitmentApply({
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] text-zinc-400 block uppercase tracking-wider">LinkedIn Profile</span>
+                            <span className="text-[0.625rem] text-zinc-400 block uppercase tracking-wider">LinkedIn Profile</span>
                             <span className="text-white font-medium text-xs flex items-center gap-1.5 mt-0.5 truncate">
                               <Linkedin className="w-3.5 h-3.5 text-[#0A66C2] shrink-0" />
                               {formData.linkedinUsername ? (
                                 <span className="inline-flex items-center gap-1.5 flex-wrap">
                                   <span>in/{formData.linkedinUsername}</span>
                                   {formData.linkedinConfirmed ? (
-                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#FFCC00]/15 border border-[#FFCC00]/30 text-[#FFCC00] text-[9px] font-mono font-semibold">
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#FFCC00]/15 border border-[#FFCC00]/30 text-[#FFCC00] text-[0.5625rem] font-mono font-semibold">
                                       <Check className="w-2.5 h-2.5 stroke-[2.5]" /> Verified
                                     </span>
                                   ) : (
-                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-zinc-500/15 border border-zinc-500/30 text-zinc-400 text-[9px] font-mono">
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-zinc-500/15 border border-zinc-500/30 text-zinc-400 text-[0.5625rem] font-mono">
                                       Unconfirmed
                                     </span>
                                   )}
@@ -4024,7 +4024,7 @@ export default function RecruitmentApply({
                   </div>
 
                   <p 
-                    className="text-[11px] text-zinc-500 font-mono text-center pt-2 animate-detail-card"
+                    className="text-[0.6875rem] text-zinc-500 font-mono text-center pt-2 animate-detail-card"
                     style={{ animationDelay: '1680ms' }}
                   >
                     By submitting, you confirm that you are a 1st-year student at CIT Chennai and the submitted details are accurate.
@@ -4177,7 +4177,7 @@ export default function RecruitmentApply({
                       >
                         <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.476-.15-.677.15-.2.301-.777.978-.952 1.179-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.5-1.786-1.676-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.451-.527.151-.175.201-.3.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.633-.928-2.235-.245-.586-.494-.506-.677-.516-.175-.01-.376-.01-.577-.01s-.527.075-.802.376c-.276.301-1.053 1.028-1.053 2.508 0 1.479 1.078 2.908 1.228 3.109.15.2 2.122 3.24 5.141 4.544.718.31 1.279.496 1.716.635.721.23 1.377.198 1.896.12.578-.087 1.78-.727 2.03-1.429.251-.702.251-1.304.176-1.429-.075-.125-.276-.2-.577-.35zM12.042 21.84c-1.77 0-3.504-.475-5.029-1.375l-.36-.213-3.738.98.997-3.644-.235-.374a9.78 9.78 0 0 1-1.502-5.234c0-5.419 4.409-9.828 9.832-9.828 2.625 0 5.093 1.023 6.949 2.88 1.856 1.856 2.878 4.325 2.877 6.95 0 5.42-4.408 9.83-9.786 9.83zm0-17.75c-4.367 0-7.92 3.553-7.92 7.92 0 1.396.365 2.76 1.058 3.966l.164.286-.628 2.296 2.348-.616.276.164a7.886 7.886 0 0 0 4.698 1.5c4.366 0 7.92-3.554 7.92-7.92 0-2.115-.824-4.103-2.32-5.598a7.883 7.883 0 0 0-5.596-2.098z"/>
                       </svg>
-                      <span className="text-[11px] font-semibold">WhatsApp</span>
+                      <span className="text-[0.6875rem] font-semibold">WhatsApp</span>
                     </a>
 
                     {/* Call direct link */}
@@ -4187,7 +4187,7 @@ export default function RecruitmentApply({
                       title={`Call ${contact.name}`}
                     >
                       <Phone className="w-3.5 h-3.5 shrink-0" />
-                      <span className="text-[11px] font-semibold">Call</span>
+                      <span className="text-[0.6875rem] font-semibold">Call</span>
                     </a>
                   </div>
                 </div>
@@ -4195,7 +4195,7 @@ export default function RecruitmentApply({
             </div>
 
             {/* Note / Action footer */}
-            <div className="pt-1 flex items-center justify-between text-[11px] font-mono text-zinc-500 border-t border-white/5">
+            <div className="pt-1 flex items-center justify-between text-[0.6875rem] font-mono text-zinc-500 border-t border-white/5">
               <span>Support available during recruitment hours</span>
               <button
                 type="button"

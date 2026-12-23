@@ -132,7 +132,7 @@ function AthenaShowpiece() {
           <img 
             src={athenaImg} 
             alt="Athena - Goddess of Wisdom & Strategy" decoding="async" 
-            className={`h-[340px] sm:h-[420px] lg:h-[480px] w-auto object-contain transition-all duration-300 ${
+            className={`h-[21.25rem] sm:h-[26.25rem] lg:h-[30rem] short:h-[22rem] w-auto object-contain transition-all duration-300 ${
               isHovered 
                 ? 'opacity-100 brightness-125 contrast-125' 
                 : 'opacity-85 contrast-110 brightness-100 hover:opacity-100'
@@ -187,7 +187,7 @@ function HephaestusShowpiece() {
           <img 
             src={hephaestusImg} 
             alt="Hephaestus - God of the Forge" 
-            className={`h-[400px] sm:h-[480px] lg:h-[530px] w-auto object-contain transition-all duration-300 ${
+            className={`h-[25rem] sm:h-[30rem] lg:h-[33.125rem] short:h-[24rem] w-auto object-contain transition-all duration-300 ${
               isHovered 
                 ? 'opacity-100 brightness-125 contrast-125' 
                 : 'opacity-85 contrast-110 brightness-100 hover:opacity-100'
@@ -206,10 +206,10 @@ export default function Home({
   recruitmentOpenStatus = false 
 }) {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-24 text-left space-y-24 animate-fadeIn overflow-hidden">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 short:pt-24 pb-24 text-left space-y-24 animate-fadeIn overflow-hidden">
       
       {/* 1. Hero Section with Hephaestus (Untouched) */}
-      <section className="relative min-h-[500px] lg:min-h-[580px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      <section className="relative min-h-[31.25rem] lg:min-h-[36.25rem] short:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
         
         {/* Left Side: Bold Typography & CTAs */}
         <div className="relative z-10 lg:col-span-7 space-y-6">
@@ -223,7 +223,7 @@ export default function Home({
                   ? { animation: 'heroReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both' }
                   : { opacity: 0 })
               }} 
-              className="font-ndot text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight leading-[0.98] uppercase font-normal"
+              className="font-ndot text-5xl sm:text-7xl lg:text-8xl short:text-7xl text-white tracking-tight leading-[0.98] uppercase font-normal"
             >
               Innovate. <br />
               Build. <br />
@@ -454,12 +454,12 @@ export default function Home({
                     }`} 
                   />
                 </span>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-widest text-zinc-400">
                   // ADMISSIONS PIPELINE
                 </span>
                 <span className="text-zinc-600 font-mono text-xs">•</span>
                 <span 
-                  className={`font-mono text-[11px] font-bold uppercase tracking-wider ${
+                  className={`font-mono text-[0.6875rem] font-bold uppercase tracking-wider ${
                     recruitmentOpenStatus ? 'text-[#FFCC00]' : 'text-amber-400'
                   }`}
                 >
