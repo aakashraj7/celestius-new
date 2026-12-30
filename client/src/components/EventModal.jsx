@@ -32,7 +32,7 @@ export default function EventModal({ event, onClose }) {
 
         {/* Modal Header */}
         <div className="space-y-3 pr-8">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[0.625rem]">
             <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/15">
               [{event.category.toUpperCase()}]
             </span>
@@ -55,22 +55,22 @@ export default function EventModal({ event, onClose }) {
           <div className="flex items-start gap-2 text-zinc-300">
             <Calendar className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
             <div>
-              <span className="block text-zinc-500 text-[10px] uppercase">DATE:</span>
-              <span className="text-white text-[11px]">{event.date}</span>
+              <span className="block text-zinc-500 text-[0.625rem] uppercase">DATE:</span>
+              <span className="text-white text-[0.6875rem]">{event.date}</span>
             </div>
           </div>
           <div className="flex items-start gap-2 text-zinc-300">
             <Clock className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
             <div>
-              <span className="block text-zinc-500 text-[10px] uppercase">TIME:</span>
-              <span className="text-white text-[11px]">{event.time}</span>
+              <span className="block text-zinc-500 text-[0.625rem] uppercase">TIME:</span>
+              <span className="text-white text-[0.6875rem]">{event.time}</span>
             </div>
           </div>
           <div className="flex items-start gap-2 text-zinc-300">
             <MapPin className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
             <div>
-              <span className="block text-zinc-500 text-[10px] uppercase">LOCATION:</span>
-              <span className="text-white text-[11px]">{event.location}</span>
+              <span className="block text-zinc-500 text-[0.625rem] uppercase">LOCATION:</span>
+              <span className="text-white text-[0.6875rem]">{event.location}</span>
             </div>
           </div>
         </div>
@@ -78,14 +78,14 @@ export default function EventModal({ event, onClose }) {
         {/* Tracks */}
         {event.tracks && (
           <div className="space-y-2 mb-6">
-            <h4 className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+            <h4 className="font-mono text-[0.625rem] uppercase tracking-widest text-zinc-400">
               // DISCIPLINES_COVERED:
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {event.tracks.map((track, i) => (
                 <span 
                   key={i} 
-                  className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-black text-zinc-300 border border-white/10"
+                  className="font-mono text-[0.625rem] px-2.5 py-1 rounded-full bg-black text-zinc-300 border border-white/10"
                 >
                   {track}
                 </span>
@@ -97,11 +97,11 @@ export default function EventModal({ event, onClose }) {
         {/* Prerequisites & Rewards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 font-mono text-xs">
           <div className="p-4 rounded-xl bg-black border border-white/10 space-y-1">
-            <span className="block text-zinc-500 text-[10px] uppercase">// PREREQUISITES:</span>
+            <span className="block text-zinc-500 text-[0.625rem] uppercase">// PREREQUISITES:</span>
             <p className="font-sans text-xs text-zinc-300">{event.prerequisites || 'Open to all CIT students.'}</p>
           </div>
           <div className="p-4 rounded-xl bg-black border border-white/10 space-y-1">
-            <span className="block text-zinc-500 text-[10px] uppercase">// PRIZE_OR_AWARD:</span>
+            <span className="block text-zinc-500 text-[0.625rem] uppercase">// PRIZE_OR_AWARD:</span>
             <div className="flex items-center gap-1.5 text-white font-sans text-xs font-semibold">
               <Award className="w-3.5 h-3.5 shrink-0" />
               <span>{event.prizePool}</span>
@@ -112,13 +112,13 @@ export default function EventModal({ event, onClose }) {
         {/* Itinerary */}
         {event.agenda && event.agenda.length > 0 && (
           <div className="space-y-3 mb-6 font-mono text-xs">
-            <h4 className="text-[10px] uppercase tracking-widest text-zinc-400">
+            <h4 className="text-[0.625rem] uppercase tracking-widest text-zinc-400">
               // ITINERARY_TIMELINE:
             </h4>
             <div className="space-y-2 border-l border-white/20 ml-2 pl-3">
               {event.agenda.map((item, idx) => (
-                <div key={idx} className="relative text-[11px]">
-                  <div className="absolute -left-[17px] top-1.5 w-1.5 h-1.5 rounded-full bg-white" />
+                <div key={idx} className="relative text-[0.6875rem]">
+                  <div className="absolute -left-[1.0625rem] top-1.5 w-1.5 h-1.5 rounded-full bg-white" />
                   <span className="text-zinc-500 mr-2">[{item.time}]</span>
                   <span className="text-zinc-200 font-sans">{item.item}</span>
                 </div>
@@ -134,7 +134,7 @@ export default function EventModal({ event, onClose }) {
               <CheckCircle2 className="w-4 h-4 text-[#d92638] shrink-0" />
               <div>
                 <p className="font-bold">REGISTRATION_LOGGED: CONFIRMED</p>
-                <p className="font-sans text-[11px] text-zinc-400">We have recorded your details. Check your college inbox for event dispatch.</p>
+                <p className="font-sans text-[0.6875rem] text-zinc-400">We have recorded your details. Check your college inbox for event dispatch.</p>
               </div>
             </div>
           ) : showRegForm ? (
@@ -176,7 +176,7 @@ export default function EventModal({ event, onClose }) {
             </form>
           ) : (
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="font-mono text-[10px] text-zinc-500">
+              <span className="font-mono text-[0.625rem] text-zinc-500">
                 {event.status === 'Completed' ? '// SESSION_CONCLUDED' : '// CIT_STUDENT_OPEN_ADMISSION'}
               </span>
               {event.status !== 'Completed' ? (

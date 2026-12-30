@@ -29,7 +29,7 @@ function SparkleCluster({ x, y, color = "#38BDF8", size = 1, delay = false }) {
 */
 export function VisionAnimation({ inView = true }) {
   return (
-    <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-square flex items-center justify-center select-none">
+    <div className="relative w-full max-w-[17.5rem] sm:max-w-[20rem] aspect-square flex items-center justify-center select-none">
       {/* Soft Gold Atmospheric Glow */}
       <div 
         className={`absolute inset-4 rounded-full bg-[#FFCC00]/10 blur-2xl pointer-events-none transition-opacity duration-1000 ${
@@ -209,7 +209,7 @@ export function MissionAnimation({ introCompleted = true }) {
   }, [introCompleted]);
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-square flex items-center justify-center select-none">
+    <div ref={containerRef} className="relative w-full max-w-[17.5rem] sm:max-w-[20rem] aspect-square flex items-center justify-center select-none">
       {/* Soft Cyan/Gold Atmospheric Glow */}
       <div 
         className={`absolute inset-4 rounded-full bg-[#38BDF8]/10 blur-2xl pointer-events-none transition-opacity duration-700 ${

@@ -251,7 +251,7 @@ export default function AllEvents({ setActivePage }) {
   return (
     <div className="relative min-h-screen text-left">
       {/* Top Telemetry Scroll Progress Indicator */}
-      <div className="fixed top-0 left-0 right-0 h-[2px] bg-transparent z-50 pointer-events-none">
+      <div className="fixed top-0 left-0 right-0 h-[0.125rem] bg-transparent z-50 pointer-events-none">
         <div 
           className="h-full bg-gradient-to-r from-[#FFCC00]/50 via-[#FFCC00] to-[#FFF59D] transition-all duration-150 ease-out" 
           style={{ width: `${scrollProgress}%` }}
@@ -281,7 +281,7 @@ export default function AllEvents({ setActivePage }) {
           </div>
 
           <div className="space-y-3 pt-2">
-            <span className="font-mono text-[11px] text-[#FFCC00] uppercase tracking-widest flex items-center gap-2">
+            <span className="font-mono text-[0.6875rem] text-[#FFCC00] uppercase tracking-widest flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFCC00] animate-pulse" />
               // OFFICIAL CELESTIUS CHRONICLE • 2024–2026
             </span>
@@ -391,7 +391,7 @@ export default function AllEvents({ setActivePage }) {
                   <div className="space-y-4 relative z-10">
                     {/* Single Clean Category Label */}
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="text-[11px] font-bold text-[#FFCC00] tracking-wider uppercase flex items-center gap-1.5">
+                      <span className="text-[0.6875rem] font-bold text-[#FFCC00] tracking-wider uppercase flex items-center gap-1.5">
                         <span className="w-1 h-1 rounded-full bg-[#FFCC00]" />
                         {evt.categoryTag}
                       </span>
@@ -413,7 +413,7 @@ export default function AllEvents({ setActivePage }) {
 
                     {/* Key Highlights */}
                     <div className="pt-2 space-y-1.5 border-t border-white/[0.06]">
-                      <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">KEY INITIATIVES:</span>
+                      <span className="font-mono text-[0.625rem] text-zinc-500 uppercase tracking-wider block">KEY INITIATIVES:</span>
                       <ul className="space-y-1 font-sans text-xs text-zinc-400">
                         {evt.highlights.map((h, hIdx) => (
                           <li key={hIdx} className="flex items-start gap-2">
@@ -427,11 +427,11 @@ export default function AllEvents({ setActivePage }) {
 
                   {/* Card Bottom Clean Divider */}
                   <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between font-mono text-xs text-zinc-500 relative z-10">
-                    <span className="text-[11px] text-zinc-400 flex items-center gap-1.5">
+                    <span className="text-[0.6875rem] text-zinc-400 flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#FFCC00]" />
                       CONDUCTED INITIATIVE
                     </span>
-                    <span className="text-[10px] text-zinc-600 tracking-wider">
+                    <span className="text-[0.625rem] text-zinc-600 tracking-wider">
                       CIT CAMPUS
                     </span>
                   </div>

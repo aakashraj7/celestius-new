@@ -8,6 +8,26 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Fluid sizing: every size in the site is in rem, so the root font size
+   * scales the whole layout with the display.
+   * - Phones and tablets (under 1024px wide): the browser default (100%),
+   *   with their own stacked layouts.
+   * - Desktops: the design is drawn for a 1536 x 792 window at 16px. Any other
+   *   window shows that same layout scaled to fit, like a resized picture:
+   *   16px x the smaller of (width / 1536) and (height / 792).
+   *   100vw / 96 = 16px at 1536 wide; 100vh / 49.5 = 16px at 792 tall.
+   *   Never below 14px, so text stays readable on small laptops.
+   */
+  html {
+    font-size: 100%;
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: max(14px, min(100vw / 96, 100vh / 49.5));
+    }
+  }
+
   html, body {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #060608;
@@ -1896,8 +1916,8 @@
 [data-festive] .festive-hat { display: block; }
 
 /* Readability: no label below 12px, and lighter greys on the dark background */
-.text-\[8px\], .text-\[9px\], .text-\[9\.5px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\] {
-  font-size: 12px !important;
+.text-\[0\.5rem\], .text-\[0\.5625rem\], .text-\[0\.59375rem\], .text-\[0\.625rem\], .text-\[0\.65625rem\], .text-\[0\.6875rem\] {
+  font-size: 0.75rem !important;
 }
 .text-zinc-500 { color: #a1a1aa !important; }
 .text-zinc-600 { color: #8b8b95 !important; }

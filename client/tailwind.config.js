@@ -6,6 +6,11 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        // Desktop windows so short that the root size is held at its 14px floor
+        // (under ~693px tall): keeps the home hero and its button within one screen.
+        short: { raw: '(min-width: 1024px) and (max-height: 690px)' },
+      },
       fontFamily: {
         sans: ['Outfit', 'sans-serif'],
         ndot: ['"VT323"', '"Pixelify Sans"', 'monospace'],

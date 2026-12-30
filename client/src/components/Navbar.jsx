@@ -100,7 +100,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
             />
               <SantaHat className="-top-2.5 -left-2.5 w-5 -rotate-[25deg]" />
             </span>
-            <span className="font-mono text-[9px] text-zinc-400 group-hover:text-zinc-200 tracking-wider transition-colors">
+            <span className="font-mono text-[0.5625rem] text-zinc-400 group-hover:text-zinc-200 tracking-wider transition-colors">
               Innovate. Build. Collaborate
             </span>
           </button>
@@ -122,16 +122,16 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
             {/* Left Holder Bracket (Minimal Celestius Gold Anchor) */}
             <div className="absolute -left-5 xl:-left-8 -top-3 sm:-top-4 w-5 xl:w-8 h-12 sm:h-14 pointer-events-none">
               <div className="w-full h-full border-l-2 border-b-2 border-[#FFCC00]/50 rounded-bl-2xl relative shadow-[0_0_6px_rgba(255,204,0,0.12)]">
-                <div className="absolute -top-1 -left-[3px] w-2 h-1 bg-[#FFCC00]/70 rounded-t-sm" />
-                <div className="absolute -bottom-[6px] -right-[6px] w-3 h-3 rounded-full bg-[#FFCC00] border-2 border-[#08080c] shadow-[0_0_6px_rgba(255,204,0,0.35)]" />
+                <div className="absolute -top-1 -left-[0.1875rem] w-2 h-1 bg-[#FFCC00]/70 rounded-t-sm" />
+                <div className="absolute -bottom-[0.375rem] -right-[0.375rem] w-3 h-3 rounded-full bg-[#FFCC00] border-2 border-[#08080c] shadow-[0_0_6px_rgba(255,204,0,0.35)]" />
               </div>
             </div>
 
             {/* Right Holder Bracket (Minimal Celestius Gold Anchor) */}
             <div className="absolute -right-5 xl:-right-8 -top-3 sm:-top-4 w-5 xl:w-8 h-12 sm:h-14 pointer-events-none">
               <div className="w-full h-full border-r-2 border-b-2 border-[#FFCC00]/50 rounded-br-2xl relative shadow-[0_0_6px_rgba(255,204,0,0.12)]">
-                <div className="absolute -top-1 -right-[3px] w-2 h-1 bg-[#FFCC00]/70 rounded-t-sm" />
-                <div className="absolute -bottom-[6px] -left-[6px] w-3 h-3 rounded-full bg-[#FFCC00] border-2 border-[#08080c] shadow-[0_0_6px_rgba(255,204,0,0.35)]" />
+                <div className="absolute -top-1 -right-[0.1875rem] w-2 h-1 bg-[#FFCC00]/70 rounded-t-sm" />
+                <div className="absolute -bottom-[0.375rem] -left-[0.375rem] w-3 h-3 rounded-full bg-[#FFCC00] border-2 border-[#08080c] shadow-[0_0_6px_rgba(255,204,0,0.35)]" />
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
           {/* Main Navbar Capsule */}
           <div 
             data-snow
-            className={`w-full transition-all duration-300 relative p-[1px] ${
+            className={`w-full transition-all duration-300 relative p-[0.0625rem] ${
               scrolled 
                 ? 'rounded-2xl bg-gradient-to-r from-[#FFCC00]/15 via-white/[0.07] to-[#FFCC00]/15 shadow-[0_16px_40px_rgba(0,0,0,0.85)]' 
                 : 'rounded-2xl bg-gradient-to-r from-[#FFCC00]/10 via-white/[0.05] to-[#FFCC00]/10 shadow-[0_12px_36px_rgba(0,0,0,0.7)]'
@@ -175,7 +175,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
               />
 
               {/* Top Edge Specular White Sheen Line (Prismatic Glass Bevel) */}
-              <div className="absolute inset-x-8 sm:inset-x-14 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none opacity-60" />
+              <div className="absolute inset-x-8 sm:inset-x-14 top-0 h-[0.0625rem] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none opacity-60" />
 
               {/* Content Row */}
               <div className="flex items-center justify-between relative z-10">
@@ -194,7 +194,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
                   />
                     <SantaHat className="-top-1.5 left-0.5 w-5 -rotate-[25deg]" />
                   </span>
-                  <span className="font-mono text-[9.5px] sm:text-[10px] text-zinc-400 group-hover:text-zinc-200 tracking-wider transition-colors">
+                  <span className="font-mono text-[0.59375rem] sm:text-[0.625rem] text-zinc-400 group-hover:text-zinc-200 tracking-wider transition-colors">
                     Innovate. Build. Collaborate
                   </span>
                 </button>
@@ -218,7 +218,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
                       >
                         <span>{item.desktopLabel}</span>
                         {item.badge && (
-                          <span className={`ml-1.5 text-[8px] px-1.5 py-0.2 rounded-full font-mono font-bold ${
+                          <span className={`ml-1.5 text-[0.5rem] px-1.5 py-0.2 rounded-full font-mono font-bold ${
                             isActive 
                               ? 'bg-black text-[#FFCC00]' 
                               : 'bg-[#FFCC00]/20 text-[#FFCC00] border border-[#FFCC00]/30'
@@ -266,7 +266,7 @@ export default function Navbar({ activePage, setActivePage, introCompleted = tru
                 <span
                   className={`overflow-hidden transition-all duration-300 ease-out whitespace-nowrap font-mono text-xs font-bold tracking-wide ${
                     isActive
-                      ? 'max-w-[110px] opacity-100 ml-1.5'
+                      ? 'max-w-[6.875rem] opacity-100 ml-1.5'
                       : 'max-w-0 opacity-0 ml-0'
                   }`}
                 >

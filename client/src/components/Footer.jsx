@@ -30,7 +30,7 @@ export default function Footer({ setActivePage }) {
   return (
     <footer className="relative w-full bg-[#050508] border-t border-white/10 text-zinc-400 mt-28 overflow-hidden select-none">
       {/* Top subtle neon horizon accent line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#FFCC00]/50 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-[0.0625rem] bg-gradient-to-r from-transparent via-[#FFCC00]/50 to-transparent" />
 
       {/* Ambient background glows */}
       <div className="absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-[#FFCC00]/5 blur-3xl pointer-events-none" />
@@ -53,7 +53,7 @@ export default function Footer({ setActivePage }) {
               />
                 <SantaHat className="-top-3 -left-2.5 w-6 -rotate-[25deg]" />
               </span>
-              <span className="font-mono text-[10px] sm:text-[11px] text-zinc-400 tracking-wider">
+              <span className="font-mono text-[0.625rem] sm:text-[0.6875rem] text-zinc-400 tracking-wider">
                 Innovate. Build. Collaborate.
               </span>
             </div>
@@ -168,7 +168,7 @@ export default function Footer({ setActivePage }) {
                 <Mail className="w-4 h-4 text-sky-400 shrink-0" />
                 <a 
                   href="mailto:celestius.club@gmail.com" 
-                  className="text-zinc-400 hover:text-white transition-colors text-xs"
+                  className="text-zinc-400 hover:text-white transition-colors text-xs break-all min-w-0"
                 >
                   celestius.club@gmail.com
                 </a>
@@ -187,7 +187,7 @@ export default function Footer({ setActivePage }) {
               <span className="text-[#FFCC00] font-bold tracking-wider">CELESTIUS</span>
               <span className="text-zinc-600 hidden sm:inline">//</span>
             </div>
-            <span className="text-zinc-500 text-[11px] sm:text-xs tracking-wider">
+            <span className="text-zinc-500 text-[0.6875rem] sm:text-xs tracking-wider">
               CIT CHENNAI. ALL RIGHTS RESERVED.
             </span>
           </div>
@@ -197,7 +197,7 @@ export default function Footer({ setActivePage }) {
             <button
               type="button"
               onClick={() => setActivePolicy('privacy')}
-              className="px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-[#FFCC00]/40 text-zinc-400 hover:text-white transition-all cursor-pointer text-[11px] sm:text-xs flex items-center gap-2 group shadow-sm active:scale-95"
+              className="px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-[#FFCC00]/40 text-zinc-400 hover:text-white transition-all cursor-pointer text-[0.6875rem] sm:text-xs flex items-center gap-2 group shadow-sm active:scale-95"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 group-hover:bg-[#FFCC00] transition-colors" />
               <span>Privacy Policy</span>
@@ -206,7 +206,7 @@ export default function Footer({ setActivePage }) {
             <button
               type="button"
               onClick={() => setActivePolicy('refund')}
-              className="px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-[#FFCC00]/40 text-zinc-400 hover:text-white transition-all cursor-pointer text-[11px] sm:text-xs flex items-center gap-2 group shadow-sm active:scale-95"
+              className="px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-[#FFCC00]/40 text-zinc-400 hover:text-white transition-all cursor-pointer text-[0.6875rem] sm:text-xs flex items-center gap-2 group shadow-sm active:scale-95"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 group-hover:bg-[#FFCC00] transition-colors" />
               <span>Refund Policy</span>
