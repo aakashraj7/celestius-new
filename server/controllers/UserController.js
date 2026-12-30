@@ -259,8 +259,7 @@ export const registerUser = async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Internal server error. Could not register.",
-      error: error.message,
+      message: "Internal server error. Could not register."
     });
   }
 };
@@ -366,8 +365,7 @@ export const checkStudentExists = async (req, res) => {
     console.error("Error checking student existence:", error);
     return res.status(500).json({
       success: false,
-      message: "Failed to verify registration status.",
-      error: error.message
+      message: "Failed to verify registration status."
     });
   }
 };

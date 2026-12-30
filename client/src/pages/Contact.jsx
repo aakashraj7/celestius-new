@@ -834,6 +834,7 @@ export default function Contact({ introCompleted = true }) {
                     <textarea
                       required
                       rows={4}
+                      maxLength={5000}
                       placeholder="Provide context, details, or proposed collaboration specifics..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}

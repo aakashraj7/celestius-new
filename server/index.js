@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import User from './models/User.js';
+import { corsOptions, requireAdmin, textFieldsOnly, escapeHtml } from './security.js';
 import Config from './models/Config.js';
 import ContactMessage from './models/ContactMessage.js';
 import { registerUser, checkStudentExists } from './controllers/UserController.js';
@@ -14,12 +15,12 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/celestius';
 
 // Middlewares
-app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}));
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(cors(corsOptions));
+app.use(express.json({ limit: '20kb' }));
+
+// Stops query operators in user input from being run by MongoDB
+mongoose.set('sanitizeFilter', true);
 
 // Serverless MongoDB Connection Pooling / Caching
 let cachedConnection = null;
@@ -107,12 +108,12 @@ app.get(['/', '/api'], (req, res) => {
 });
 
 // Register a new student application
-app.post('/register', registerUser);
-app.post('/api/students/register', registerUser);
+app.post('/register', textFieldsOnly, registerUser);
+app.post('/api/students/register', textFieldsOnly, registerUser);
 
 // Check if student already registered (email, regNumber, mobile)
-app.post('/api/students/check', checkStudentExists);
-app.post('/check-student', checkStudentExists);
+app.post('/api/students/check', textFieldsOnly, checkStudentExists);
+app.post('/check-student', textFieldsOnly, checkStudentExists);
 
 // Recruitment Open Status Check API
 app.get('/api/recruitment/status', async (req, res) => {
@@ -152,7 +153,7 @@ app.get('/api/recruitment/status', async (req, res) => {
 });
 
 // Update Recruitment Open Status, Deadline & Closed Roles API
-app.post('/api/recruitment/status', async (req, res) => {
+app.post('/api/recruitment/status', requireAdmin, async (req, res) => {
   try {
     const { recruitmentOpenStatus, registrationCloseDate, closedRoles } = req.body;
     const update = {};
@@ -204,8 +205,7 @@ app.post('/api/recruitment/status', async (req, res) => {
     console.error("Error updating recruitment status:", error);
     return res.status(500).json({
       success: false,
-      message: "Failed to update recruitment status.",
-      error: error.message,
+      message: "Failed to update recruitment status."
     });
   }
 });
@@ -225,7 +225,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Contact Us API (Saves inquiry to MongoDB and sends Brevo email notification)
-app.post('/api/contact', async (req, res) => {
+app.post('/api/contact', textFieldsOnly, async (req, res) => {
   try {
     const { name, email, category, subject, message } = req.body;
 
@@ -290,14 +290,14 @@ app.post('/api/contact', async (req, res) => {
               </div>
               <div style="padding: 24px; font-size: 14px; line-height: 1.6;">
                 <div style="margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #27272a;">
-                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Sender Name:</strong> ${name.trim()}</p>
-                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Sender Email:</strong> <a href="mailto:${email.trim()}" style="color: #38bdf8;">${email.trim()}</a></p>
-                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Channel / Category:</strong> ${category || 'General Inquiry'}</p>
-                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Subject:</strong> ${subject || 'No Subject'}</p>
+                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Sender Name:</strong> ${escapeHtml(name.trim())}</p>
+                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Sender Email:</strong> <a href="mailto:${escapeHtml(email.trim())}" style="color: #38bdf8;">${escapeHtml(email.trim())}</a></p>
+                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Channel / Category:</strong> ${escapeHtml(category || 'General Inquiry')}</p>
+                  <p style="margin: 4px 0;"><strong style="color: #FFCC00;">Subject:</strong> ${escapeHtml(subject || 'No Subject')}</p>
                 </div>
                 <div style="margin-top: 16px;">
                   <strong style="color: #FFCC00; display: block; margin-bottom: 8px;">Message Content:</strong>
-                  <div style="background-color: #18181b; padding: 16px; border-radius: 8px; border-left: 3px solid #FFCC00; white-space: pre-wrap; color: #e4e4e7;">${message.trim()}</div>
+                  <div style="background-color: #18181b; padding: 16px; border-radius: 8px; border-left: 3px solid #FFCC00; white-space: pre-wrap; color: #e4e4e7;">${escapeHtml(message.trim())}</div>
                 </div>
               </div>
               <div style="background-color: #121216; padding: 14px 24px; text-align: center; font-size: 11px; color: #71717a; border-top: 1px solid #27272a;">
@@ -354,294 +354,11 @@ app.post('/api/contact', async (req, res) => {
     console.error('Error handling contact submission:', error);
     return res.status(500).json({
       success: false,
-      message: 'Failed to process transmission.',
-      error: error.message,
+      message: 'Failed to process transmission.'
     });
   }
 });
 
-
-// User Sync API (Called by Frontend after successful Clerk Sign-In / Sign-Up)
-app.post('/api/users/sync', async (req, res) => {
-  try {
-    const { clerkId, email, firstName, lastName, fullName, imageUrl } = req.body;
-
-    if (!clerkId || !email) {
-      return res.status(400).json({
-        success: false,
-        error: 'Missing required credentials: clerkId and email are required.',
-      });
-    }
-
-    const cleanEmail = email.toLowerCase().trim();
-
-    // STRICT UNIVERSITY DOMAIN CHECK
-    if (!cleanEmail.endsWith('@citchennai.net')) {
-      return res.status(403).json({
-        success: false,
-        error: 'Access Denied: Only @citchennai.net university accounts are permitted.',
-      });
-    }
-
-    if (mongoose.connection.readyState !== 1) {
-      // In case MongoDB is temporarily unreachable, respond with fallback
-      return res.status(200).json({
-        success: true,
-        offlineMode: true,
-        message: 'MongoDB is currently disconnected; user logged in successfully in session.',
-        user: {
-          clerkId,
-          email: cleanEmail,
-          fullName: fullName || `${firstName || ''} ${lastName || ''}`.trim() || cleanEmail.split('@')[0],
-          imageUrl: imageUrl || '',
-          isProfileComplete: false,
-        },
-      });
-    }
-
-    const computedFullName = fullName || `${firstName || ''} ${lastName || ''}`.trim() || cleanEmail.split('@')[0];
-
-    const updatePayload = {
-      clerkId,
-      email: cleanEmail,
-      firstName: firstName || '',
-      lastName: lastName || '',
-      fullName: computedFullName,
-      imageUrl: imageUrl || '',
-      lastLoginAt: new Date(),
-    };
-
-    const user = await User.findOneAndUpdate(
-      { clerkId },
-      { $set: updatePayload },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
-    );
-
-    res.status(200).json({
-      success: true,
-      message: 'User synced successfully with Celestius MongoDB.',
-      user,
-    });
-  } catch (error) {
-    console.error('Error syncing user:', error);
-    res.status(500).json({
-      success: false,
-      error: 'Failed to sync user records to database.',
-      details: error.message,
-    });
-  }
-});
-
-// Get User Profile by Clerk ID
-app.get('/api/users/:clerkId', async (req, res) => {
-  try {
-    const { clerkId } = req.params;
-
-    if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({
-        success: false,
-        error: 'Database service unavailable.',
-      });
-    }
-
-    const user = await User.findOne({ clerkId });
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        error: 'User not found in Celestius database.',
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      user,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
-  }
-});
-
-// Update Profile Details (Name, Department, Year, Section, Mobile Number, etc.)
-app.put('/api/users/:clerkId', async (req, res) => {
-  try {
-    const { clerkId } = req.params;
-    const {
-      fullName,
-      firstName,
-      lastName,
-      department,
-      year,
-      section,
-      mobileNumber,
-      regNumber,
-      domainInterests,
-      githubUrl,
-      linkedinUrl,
-    } = req.body;
-
-    if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({
-        success: false,
-        error: 'Database service unavailable.',
-      });
-    }
-
-    const updateFields = {};
-    if (fullName !== undefined) updateFields.fullName = fullName;
-    if (firstName !== undefined) updateFields.firstName = firstName;
-    if (lastName !== undefined) updateFields.lastName = lastName;
-    if (department !== undefined) updateFields.department = department;
-    if (year !== undefined) updateFields.year = year;
-    if (section !== undefined) updateFields.section = section;
-    if (mobileNumber !== undefined) updateFields.mobileNumber = mobileNumber;
-    if (regNumber !== undefined) updateFields.regNumber = regNumber;
-    if (domainInterests !== undefined) updateFields.domainInterests = domainInterests;
-    if (githubUrl !== undefined) updateFields.githubUrl = githubUrl;
-    if (linkedinUrl !== undefined) updateFields.linkedinUrl = linkedinUrl;
-
-    if (req.body.isProfileComplete !== undefined) {
-      updateFields.isProfileComplete = Boolean(req.body.isProfileComplete);
-    } else if (department && year && section && mobileNumber && regNumber) {
-      updateFields.isProfileComplete = true;
-    }
-
-    const updatedUser = await User.findOneAndUpdate(
-      { clerkId },
-      { $set: updateFields },
-      { new: true, runValidators: true }
-    );
-
-    if (!updatedUser) {
-      return res.status(404).json({
-        success: false,
-        error: 'User record not found to update.',
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      message: 'Profile updated successfully.',
-      user: updatedUser,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
-  }
-});
-
-// In-memory OTP storage for password creation & reset (expires in 10 minutes)
-const otpStore = new Map();
-
-// Send Password OTP API
-app.post('/api/auth/send-password-otp', async (req, res) => {
-  try {
-    const { email } = req.body;
-    if (!email) {
-      return res.status(400).json({ success: false, error: 'Email address is required.' });
-    }
-
-    const cleanEmail = email.toLowerCase().trim();
-    if (!cleanEmail.endsWith('@citchennai.net')) {
-      return res.status(403).json({ success: false, error: 'Only @citchennai.net university accounts are permitted.' });
-    }
-
-    // Generate 6-digit numeric OTP
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
-
-    otpStore.set(cleanEmail, { code, expiresAt });
-    console.log(`[AUTH_OTP] OTP dispatched for ${cleanEmail}: ${code} (Expires in 10m)`);
-
-    res.status(200).json({
-      success: true,
-      message: `Verification code generated for ${cleanEmail}`,
-    });
-  } catch (error) {
-    console.error('Error generating OTP:', error);
-    res.status(500).json({ success: false, error: error.message });
-  }
-});
-
-// Verify OTP & Update Password via Clerk Backend API
-app.post('/api/auth/verify-and-update-password', async (req, res) => {
-  try {
-    const { email, clerkId, code, newPassword } = req.body;
-
-    if (!email || !code || !newPassword) {
-      return res.status(400).json({
-        success: false,
-        error: 'Email, verification code, and new password are required.',
-      });
-    }
-
-    if (newPassword.length < 8) {
-      return res.status(400).json({
-        success: false,
-        error: 'Password must be at least 8 characters in length.',
-      });
-    }
-
-    const cleanEmail = email.toLowerCase().trim();
-    const record = otpStore.get(cleanEmail);
-
-    if (!record) {
-      return res.status(400).json({
-        success: false,
-        error: 'No active verification code found. Please request a new code.',
-      });
-    }
-
-    if (Date.now() > record.expiresAt) {
-      otpStore.delete(cleanEmail);
-      return res.status(400).json({
-        success: false,
-        error: 'Verification code has expired. Please request a new one.',
-      });
-    }
-
-    if (record.code !== code.trim()) {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid verification code. Please check and retry.',
-      });
-    }
-
-    // Code is valid - proceed to update password in Clerk via Clerk Secret Key
-    const clerkSecretKey = process.env.CLERK_SECRET_KEY;
-    if (clerkId && clerkSecretKey) {
-      const clerkRes = await fetch(`https://api.clerk.com/v1/users/${clerkId}`, {
-        method: 'PATCH',
-        headers: {
-          'Authorization': `Bearer ${clerkSecretKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ password: newPassword }),
-      });
-
-      const clerkData = await clerkRes.json();
-      if (!clerkRes.ok) {
-        console.warn('Clerk Backend API update notice:', clerkData);
-        // If user already had session update, continue
-      }
-    }
-
-    // Clean up consumed OTP
-    otpStore.delete(cleanEmail);
-
-    res.status(200).json({
-      success: true,
-      message: 'Password successfully updated.',
-    });
-  } catch (error) {
-    console.error('Error verifying OTP & updating password:', error);
-    res.status(500).json({ success: false, error: error.message });
-  }
-});
 
 // Overall Club Statistics (Public or Authenticated)
 app.get('/api/stats', async (req, res) => {
@@ -660,8 +377,14 @@ app.get('/api/stats', async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    res.status(500).json({ success: false, error: 'Internal server error.' });
   }
+});
+
+// Bad JSON, oversized bodies and unexpected errors get a plain reply, never a stack trace
+app.use((err, req, res, next) => {
+  console.error('Request error:', err.message);
+  res.status(err.status || 500).json({ success: false, message: 'Request could not be processed.' });
 });
 
 // Export default for Vercel serverless functions
